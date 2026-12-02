@@ -20,8 +20,18 @@ describe('RegisterComponent confirmation', () => {
       reportRegisterErrorEvent: () => {},
     }
     component = new RegisterComponent(
-      null, { get: () => of({}) } as any, null, service, null, null,
-      null, null, null, null, observability as any, null,
+      null,
+      { get: () => of({}) } as any,
+      null,
+      service,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      observability as any,
+      null,
       { get: () => 'https://example.org/oauth' } as any
     )
     component.FormGroupStepA = new UntypedFormGroup({})
@@ -40,7 +50,9 @@ describe('RegisterComponent confirmation', () => {
       it(`shows confirmation errors without redirecting (reactivation=${isReactivation}, oauth=${oauthEnabled})`, () => {
         component.reactivation.isReactivation = isReactivation
         component.isOauthAuthorizationTogglzEnable = oauthEnabled
-        service.register.and.returnValue(of({ url: '/register', errors: ['Verification failed'] }))
+        service.register.and.returnValue(
+          of({ url: '/register', errors: ['Verification failed'] })
+        )
 
         component.register()
 
