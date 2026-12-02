@@ -74,6 +74,12 @@
       <strong class="orc-font-body" *ngIf="result.publicName">{{
         result.publicName
       }}</strong>
+      <strong
+        class="orc-font-body"
+        *ngIf="!result.publicName"
+        i18n="@@account.nameIsPri"
+        >Name is private</strong
+      >
       <p class="orc-font-body" *ngIf="result.highlightedAffiliation">
         {{ result.highlightedAffiliation }}
       </p>

@@ -109,6 +109,23 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
     expect(fixture.nativeElement.textContent).not.toContain('Private name')
   })
 
+  it('shows the private name placeholder for an ORCID result without a public name', () => {
+    spyOn(
+      TestBed.inject(AccountTrustedIndividualsService),
+      'searchInvitation'
+    ).and.returnValue(
+      of({
+        status: 'FOUND',
+        orcid: '0000-0002-1825-0097',
+        publicRecordUrl: 'https://orcid.org/0000-0002-1825-0097',
+      })
+    )
+    component.search('0000-0002-1825-0097')
+    fixture.detectChanges()
+    expect(fixture.nativeElement.textContent).toContain('Name is private')
+    expect(fixture.nativeElement.textContent).toContain('0000-0002-1825-0097')
+  })
+
   it('handles backend and network failures without emitting success', () => {
     const service = TestBed.inject(AccountTrustedIndividualsService)
     const search = spyOn(service, 'searchInvitation').and.returnValue(
