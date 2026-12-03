@@ -462,7 +462,7 @@ export class RecoveryPhoneFormComponent implements OnInit, OnDestroy {
         break
       case 'COUNTRY_NOT_ENABLED':
         if (this.context === 'INTERSTITIAL') {
-          this.generalErrorMessage = $localize`:@@account.recoveryPhoneCountryNotEnabled.interstitial:We are currently unable to send SMS to the selected country. Please try a different phone number or <a [disabled]="saving" (click)="declineRecoveryPhone()"><span>continue without adding a recovery number</span></a>`
+          this.generalErrorMessage = $localize`:@@account.recoveryPhoneCountryNotEnabled.interstitial:We are currently unable to send SMS to the selected country. Please try a different phone number.</span></a>`
         } else {
           this.generalErrorMessage = $localize`:@@account.recoveryPhoneCountryNotEnabled:We are currently unable to send SMS to the selected country. Please try a different phone number.`
         }
