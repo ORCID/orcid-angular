@@ -219,4 +219,59 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
     expect(component.success).toBeFalse()
     expect(emitted).not.toHaveBeenCalled()
   })
+
+  it('displays validation and search failures inline and clears them on input change', () => {
+    const search = spyOn(
+      TestBed.inject(AccountTrustedIndividualsService),
+      'searchInvitation'
+    ).and.returnValue(of({ status: 'ACTIVE_INVITATION' }))
+    component.search('invalid')
+    fixture.detectChanges()
+    expect(
+      fixture.nativeElement.querySelector('#invitation-error.warn')
+    ).toBeTruthy()
+    expect(
+      fixture.nativeElement.querySelector('app-alert-message[type="warning"]')
+    ).toBeNull()
+    component.search('person@example.org')
+    fixture.detectChanges()
+    expect(
+      fixture.nativeElement.querySelector('#invitation-error strong')
+        .textContent
+    ).toBe('person@example.org')
+    search.and.returnValue(throwError(() => new Error('network')))
+    component.search('person@example.org')
+    fixture.detectChanges()
+    expect(
+      fixture.nativeElement.querySelector('#invitation-error.warn')
+    ).toBeTruthy()
+    component.inputChanged()
+    fixture.detectChanges()
+    expect(fixture.nativeElement.querySelector('#invitation-error')).toBeNull()
+  })
+
+  it('keeps send failures in a warning notice rather than an inline error', () => {
+    const service = TestBed.inject(AccountTrustedIndividualsService)
+    spyOn(service, 'searchInvitation').and.returnValue(of({ status: 'FOUND' }))
+    const send = spyOn(service, 'sendInvitation').and.returnValue(
+      throwError(() => new Error('network'))
+    )
+    component.search('person@example.org')
+    component.send()
+    fixture.detectChanges()
+    expect(
+      fixture.nativeElement.querySelector('app-alert-message[type="warning"]')
+    ).toBeTruthy()
+    expect(
+      fixture.nativeElement.querySelector('#invitation-error.warn')
+    ).toBeNull()
+    send.and.returnValue(of({ status: 'ACTIVE_INVITATION' }))
+    component.send()
+    fixture.detectChanges()
+    expect(
+      fixture.nativeElement.querySelector(
+        'app-alert-message[type="warning"] strong'
+      ).textContent
+    ).toBe('person@example.org')
+  })
 })

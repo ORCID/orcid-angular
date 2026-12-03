@@ -38,6 +38,7 @@ export class SettingsTrustedIndividualsSearchComponent
   loading = false
   error = ''
   errorValue = ''
+  searchError = false
   success = false
   sentTo = ''
   result: DelegateInvitationSearchResult | null = null
@@ -62,12 +63,14 @@ export class SettingsTrustedIndividualsSearchComponent
     this.request = null
     this.error = ''
     this.errorValue = ''
+    this.searchError = false
     this.success = false
   }
 
   search(value: string): void {
     if (this.loading) return
     this.inputChanged()
+    this.searchError = true
     const input = (value || '').trim()
     let request: DelegateInvitationSearchRequest
     if (input.includes('@')) {
@@ -110,6 +113,8 @@ export class SettingsTrustedIndividualsSearchComponent
     if (!this.request || this.loading) return
     this.loading = true
     this.error = ''
+    this.errorValue = ''
+    this.searchError = false
     this.account
       .sendInvitation(this.request)
       .pipe(takeUntil(this.destroy))
