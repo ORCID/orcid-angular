@@ -55,15 +55,22 @@
         >This delegate invitation is no longer active.</span
       >
       <span
+        *ngIf="responseStatus === 'NOT_RECIPIENT'"
+        i18n="@@delegateInvitation.responseWrongAccount"
+        >There is a problem with your account delegate invitation. Please check
+        you are signed in to the invited account.</span
+      >
+      <span
         *ngIf="
           responseStatus !== 'ACCEPTED' &&
           responseStatus !== 'DECLINED' &&
           responseStatus !== 'EXPIRED' &&
-          responseStatus !== 'ALREADY_RESPONDED'
+          responseStatus !== 'ALREADY_RESPONDED' &&
+          responseStatus !== 'NOT_RECIPIENT'
         "
-        i18n="@@delegateInvitation.responseError"
-        >The delegate invitation could not be processed. Check that you are
-        signed in to the invited account.</span
+        i18n="@@delegateInvitation.responseInvalidLink"
+        >There is a problem with your account delegate invitation. Please try
+        the invitation link again.</span
       >
     </div>
   </app-alert-message>

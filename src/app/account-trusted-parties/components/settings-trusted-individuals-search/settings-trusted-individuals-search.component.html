@@ -21,8 +21,8 @@
       (ngModelChange)="inputChanged()"
       (keyup.enter)="search(searchValue)"
       [disabled]="loading"
-      [attr.aria-invalid]="!!error"
-      aria-describedby="invitation-error"
+      [attr.aria-invalid]="!!error && searchError"
+      [attr.aria-describedby]="error && searchError ? 'invitation-error' : null"
     />
     <button
       matSuffix
@@ -41,9 +41,20 @@
 <div class="row h-baseline">
   <mat-progress-bar mode="indeterminate" *ngIf="loading"></mat-progress-bar>
 </div>
-<app-alert-message
+<p
   id="invitation-error"
-  *ngIf="error"
+  *ngIf="error && searchError"
+  class="orc-font-body warn"
+  role="alert"
+>
+  {{ error
+  }}<ng-container *ngIf="errorValue"
+    >&nbsp;<strong>{{ errorValue }}</strong
+    >.</ng-container
+  >
+</p>
+<app-alert-message
+  *ngIf="error && !searchError"
   type="warning"
   role="alert"
   class="invitation-alert"
@@ -65,7 +76,20 @@
   <div content>
     <ng-container i18n="@@account.invitationSentTo"
       >An account delegate invitation has been sent to</ng-container
-    >&nbsp;<strong>{{ sentTo }}</strong>
+    >&nbsp;<ng-container
+      *ngIf="sentLookupType === 'ORCID'; else emailSentNotice"
+    >
+      <strong *ngIf="sentName; else privateName">{{ sentName }}</strong>
+      <ng-template #privateName
+        ><strong i18n="@@account.nameIsPri"
+          >Name is private</strong
+        ></ng-template
+      >&nbsp;(<strong>{{ sentOrcid }}</strong
+      >)
+    </ng-container>
+    <ng-template #emailSentNotice
+      ><strong>{{ sentTo }}</strong></ng-template
+    >
   </div>
 </app-alert-message>
 <div *ngIf="result && request" class="result-row">
@@ -74,6 +98,12 @@
       <strong class="orc-font-body" *ngIf="result.publicName">{{
         result.publicName
       }}</strong>
+      <strong
+        class="orc-font-body"
+        *ngIf="!result.publicName"
+        i18n="@@account.nameIsPri"
+        >Name is private</strong
+      >
       <p class="orc-font-body" *ngIf="result.highlightedAffiliation">
         {{ result.highlightedAffiliation }}
       </p>
