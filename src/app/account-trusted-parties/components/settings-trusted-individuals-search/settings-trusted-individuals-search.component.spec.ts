@@ -96,6 +96,71 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
     expect(component.success).toBeTrue()
   })
 
+  it('normalizes ORCID record URLs for search and invitation', () => {
+    const service = TestBed.inject(AccountTrustedIndividualsService)
+    const search = spyOn(service, 'searchInvitation').and.returnValue(
+      of({ status: 'FOUND' })
+    )
+    const send = spyOn(service, 'sendInvitation').and.returnValue(
+      of({ status: 'SENT' })
+    )
+    component.search(' https://dev.orcid.org/0000-0003-3274-930X ')
+    const request = {
+      lookupType: 'ORCID' as const,
+      value: '0000-0003-3274-930X',
+    }
+    expect(search).toHaveBeenCalledWith(request)
+    component.send()
+    expect(send).toHaveBeenCalledWith(request)
+    component.search('https://orcid.org/0000-0002-1825-0097')
+    expect(search).toHaveBeenCalledWith({
+      lookupType: 'ORCID',
+      value: '0000-0002-1825-0097',
+    })
+  })
+
+  it('rejects invalid ORCID URLs without searching', () => {
+    const search = spyOn(
+      TestBed.inject(AccountTrustedIndividualsService),
+      'searchInvitation'
+    )
+    for (const value of [
+      'https://example.org/0000-0002-1825-0097',
+      'https://orcid.org.example.org/0000-0002-1825-0097',
+      'https://orcid.org/0000-0002-1825-0098',
+      'https://orcid.org/0000-0002-1825-0097/extra',
+      'https://evil-orcid.org/0000-0002-1825-0097',
+      'https://localhost/extra/0000-0002-1825-0097',
+      'prefix0000-0002-1825-0097',
+      'person@example.c',
+    ]) {
+      component.search(value)
+      expect(component.error).toBeTruthy()
+    }
+    expect(search).not.toHaveBeenCalled()
+  })
+
+  it('accepts shared ORCID URI and identifier formats and normalizes them', () => {
+    const search = spyOn(
+      TestBed.inject(AccountTrustedIndividualsService),
+      'searchInvitation'
+    ).and.returnValue(of({ status: 'FOUND' }))
+    for (const value of [
+      'orcid.org/0000000218250097',
+      'https://qa.orcid.org/0000-0002-1825-0097',
+      'http://localhost:4200/0000-0002-1825-0097',
+      '0000 0002 1825 0097',
+    ]) {
+      component.search(value)
+      expect(search).toHaveBeenCalledWith({
+        lookupType: 'ORCID',
+        value: '0000-0002-1825-0097',
+      })
+      expect(component.error).toBe('')
+    }
+    expect(search).toHaveBeenCalledTimes(4)
+  })
+
   it('shows only entered email even if the response contains identity data', () => {
     spyOn(
       TestBed.inject(AccountTrustedIndividualsService),

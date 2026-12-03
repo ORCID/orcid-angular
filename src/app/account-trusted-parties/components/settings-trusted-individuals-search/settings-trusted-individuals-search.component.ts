@@ -9,6 +9,11 @@ import { Subject } from 'rxjs'
 import { takeUntil } from 'rxjs/operators'
 import { PlatformInfoService } from 'src/app/cdk/platform-info'
 import {
+  EMAIL_REGEXP,
+  ORCID_REGEXP_CASE_INSENSITIVE,
+  ORCID_URI_REGEXP,
+} from 'src/app/constants'
+import {
   AccountTrustedIndividualsService,
   DelegateInvitationSearchRequest,
   DelegateInvitationSearchResult,
@@ -66,13 +71,13 @@ export class SettingsTrustedIndividualsSearchComponent
     const input = (value || '').trim()
     let request: DelegateInvitationSearchRequest
     if (input.includes('@')) {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input)) {
+      if (!EMAIL_REGEXP.test(input)) {
         this.error = $localize`:@@account.invitationInvalidEmail:Enter a valid email address.`
         return
       }
       request = { lookupType: 'EMAIL', value: input }
     } else {
-      const orcid = input.toUpperCase()
+      const orcid = this.normalizeOrcid(input)
       if (!this.validOrcid(orcid)) {
         this.error = $localize`:@@account.invitationInvalidOrcid:Enter a valid ORCID iD or email address.`
         return
@@ -129,6 +134,46 @@ export class SettingsTrustedIndividualsSearchComponent
           this.error = this.statusMessage('ERROR')
         },
       })
+  }
+
+  private normalizeOrcid(value: string): string {
+    let identifier = value
+    const uri = value.replace(/^https?:\/\//i, '')
+    if (new RegExp(`^(?:${ORCID_URI_REGEXP.source})$`, 'i').test(uri)) {
+      try {
+        const url = new URL(`https://${uri}`)
+        if (
+          ![
+            'orcid.org',
+            'qa.orcid.org',
+            'sandbox.orcid.org',
+            'dev.orcid.org',
+            'localhost',
+          ].includes(url.hostname) ||
+          url.username ||
+          url.password ||
+          url.search ||
+          url.hash
+        )
+          return ''
+        identifier = uri.slice(uri.indexOf('/') + 1)
+      } catch {
+        return ''
+      }
+    }
+    if (
+      !new RegExp(`^(?:${ORCID_REGEXP_CASE_INSENSITIVE.source})$`, 'i').test(
+        identifier
+      )
+    )
+      return ''
+    const digits = identifier.replace(/[- ]/g, '').toUpperCase()
+    return digits.length === 16
+      ? `${digits.slice(0, 4)}-${digits.slice(4, 8)}-${digits.slice(
+          8,
+          12
+        )}-${digits.slice(12)}`
+      : ''
   }
 
   private validOrcid(value: string): boolean {
