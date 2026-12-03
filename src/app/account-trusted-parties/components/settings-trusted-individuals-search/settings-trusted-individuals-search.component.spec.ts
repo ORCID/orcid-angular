@@ -94,6 +94,30 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
     expect(send).toHaveBeenCalledTimes(1)
     expect(emitted).toHaveBeenCalledTimes(1)
     expect(component.success).toBeTrue()
+    fixture.detectChanges()
+    const successNotice = fixture.nativeElement.querySelector(
+      'app-alert-message[type="success"]'
+    ).textContent
+    expect(successNotice).toContain('Name')
+    expect(successNotice).toContain('(0000-0002-1825-0097)')
+  })
+
+  it('uses the private-name placeholder in an ORCID invitation confirmation', () => {
+    const service = TestBed.inject(AccountTrustedIndividualsService)
+    spyOn(service, 'searchInvitation').and.returnValue(
+      of({ status: 'FOUND', orcid: '0000-0002-1825-0097' })
+    )
+    spyOn(service, 'sendInvitation').and.returnValue(of({ status: 'SENT' }))
+
+    component.search('0000-0002-1825-0097')
+    component.send()
+    fixture.detectChanges()
+
+    const successNotice = fixture.nativeElement.querySelector(
+      'app-alert-message[type="success"]'
+    ).textContent
+    expect(successNotice).toContain('Name is private')
+    expect(successNotice).toContain('(0000-0002-1825-0097)')
   })
 
   it('normalizes ORCID record URLs for search and invitation', () => {

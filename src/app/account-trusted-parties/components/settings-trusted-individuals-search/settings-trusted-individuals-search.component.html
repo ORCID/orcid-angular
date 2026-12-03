@@ -76,7 +76,20 @@
   <div content>
     <ng-container i18n="@@account.invitationSentTo"
       >An account delegate invitation has been sent to</ng-container
-    >&nbsp;<strong>{{ sentTo }}</strong>
+    >&nbsp;<ng-container
+      *ngIf="sentLookupType === 'ORCID'; else emailSentNotice"
+    >
+      <strong *ngIf="sentName; else privateName">{{ sentName }}</strong>
+      <ng-template #privateName
+        ><strong i18n="@@account.nameIsPri"
+          >Name is private</strong
+        ></ng-template
+      >&nbsp;(<strong>{{ sentOrcid }}</strong
+      >)
+    </ng-container>
+    <ng-template #emailSentNotice
+      ><strong>{{ sentTo }}</strong></ng-template
+    >
   </div>
 </app-alert-message>
 <div *ngIf="result && request" class="result-row">

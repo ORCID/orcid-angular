@@ -41,6 +41,9 @@ export class SettingsTrustedIndividualsSearchComponent
   searchError = false
   success = false
   sentTo = ''
+  sentLookupType: 'ORCID' | 'EMAIL' | null = null
+  sentName = ''
+  sentOrcid = ''
   result: DelegateInvitationSearchResult | null = null
   request: DelegateInvitationSearchRequest | null = null
 
@@ -65,6 +68,9 @@ export class SettingsTrustedIndividualsSearchComponent
     this.errorValue = ''
     this.searchError = false
     this.success = false
+    this.sentLookupType = null
+    this.sentName = ''
+    this.sentOrcid = ''
   }
 
   search(value: string): void {
@@ -114,18 +120,23 @@ export class SettingsTrustedIndividualsSearchComponent
 
   send(): void {
     if (!this.request || this.loading) return
+    const sentRequest = this.request
+    const sentResult = this.result
     this.loading = true
     this.error = ''
     this.errorValue = ''
     this.searchError = false
     this.account
-      .sendInvitation(this.request)
+      .sendInvitation(sentRequest)
       .pipe(takeUntil(this.destroy))
       .subscribe({
         next: (response) => {
           this.loading = false
           if (response.status === 'SENT') {
-            this.sentTo = this.request.value
+            this.sentTo = sentRequest.value
+            this.sentLookupType = sentRequest.lookupType
+            this.sentName = sentResult?.publicName || ''
+            this.sentOrcid = sentResult?.orcid || sentRequest.value
             this.result = null
             this.request = null
             this.success = true
