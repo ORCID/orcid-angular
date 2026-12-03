@@ -23,6 +23,7 @@ import { RegisterService } from 'src/app/core/register/register.service'
 import { BaseForm } from '../BaseForm'
 import { RegisterStateService } from '../../register-state.service'
 import { TurnstileDirective } from 'src/app/cdk/recaptcha/turnstile.directive'
+import { RecaptchaDirective } from 'src/app/cdk/recaptcha/recaptcha.directive'
 
 @Component({
   selector: 'app-form-anti-robots',
@@ -44,6 +45,7 @@ import { TurnstileDirective } from 'src/app/cdk/recaptcha/turnstile.directive'
 })
 export class FormAntiRobotsComponent extends BaseForm implements OnInit {
   @ViewChild(TurnstileDirective) turnstile: TurnstileDirective
+  @ViewChild(RecaptchaDirective) recaptcha: RecaptchaDirective
   @Input() backendErrors: string[] = []
   @Output() backendErrorsCleared = new EventEmitter<void>()
   captchaFailState = false
@@ -94,6 +96,7 @@ export class FormAntiRobotsComponent extends BaseForm implements OnInit {
   }
   resetCaptcha() {
     this.turnstile?.reset()
+    this.recaptcha?.onExpired()
     this.captchaFailState = false
   }
   captchaLoaded(widgetId: number) {

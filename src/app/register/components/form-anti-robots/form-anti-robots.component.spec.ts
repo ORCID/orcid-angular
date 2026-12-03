@@ -58,4 +58,14 @@ describe('FormAntiRobotsComponent', () => {
     component.captcha.setValue('new-token')
     expect(cleared).toHaveBeenCalled()
   })
+
+  it('resets the active captcha provider', () => {
+    const reset = jasmine.createSpy('reset')
+    const onExpired = jasmine.createSpy('onExpired')
+    component.turnstile = { reset } as any
+    component.recaptcha = { onExpired } as any
+    component.resetCaptcha()
+    expect(reset).toHaveBeenCalled()
+    expect(onExpired).toHaveBeenCalled()
+  })
 })
