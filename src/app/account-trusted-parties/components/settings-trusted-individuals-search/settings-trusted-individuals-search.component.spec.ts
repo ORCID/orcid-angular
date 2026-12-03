@@ -236,9 +236,10 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
     component.search('person@example.org')
     fixture.detectChanges()
     expect(
-      fixture.nativeElement.querySelector('#invitation-error strong')
-        .textContent
-    ).toBe('person@example.org')
+      fixture.nativeElement
+        .querySelector('#invitation-error')
+        .textContent.trim()
+    ).toBe('This user has an active delegate invitation from you already')
     search.and.returnValue(throwError(() => new Error('network')))
     component.search('person@example.org')
     fixture.detectChanges()
@@ -273,5 +274,63 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
         'app-alert-message[type="warning"] strong'
       ).textContent
     ).toBe('person@example.org')
+  })
+
+  it('displays the specified search feedback in the correct location', () => {
+    const search = spyOn(
+      TestBed.inject(AccountTrustedIndividualsService),
+      'searchInvitation'
+    )
+    const inlineCases = [
+      ['person@invalid', 'Please enter a valid email address'],
+      ['0000-0002-1825-0098', 'Please enter a valid ORCID iD'],
+    ]
+    for (const [value, message] of inlineCases) {
+      component.search(value)
+      fixture.detectChanges()
+      expect(
+        fixture.nativeElement
+          .querySelector('#invitation-error')
+          .textContent.trim()
+      ).toBe(message)
+    }
+    for (const [status, message] of [
+      ['SELF', "You can't add yourself as a trusted individual"],
+      [
+        'ALREADY_DELEGATE',
+        'This user is already an account delegate for your ORCID record',
+      ],
+      [
+        'ACTIVE_INVITATION',
+        'This user has an active delegate invitation from you already',
+      ],
+    ]) {
+      search.and.returnValue(of({ status }))
+      component.search('person@example.org')
+      fixture.detectChanges()
+      expect(
+        fixture.nativeElement
+          .querySelector('#invitation-error')
+          .textContent.trim()
+      ).toBe(message)
+      expect(
+        fixture.nativeElement.querySelector('app-alert-message[type="warning"]')
+      ).toBeNull()
+    }
+    search.and.returnValue(of({ status: 'NOT_FOUND' }))
+    for (const value of ['person@example.org', '0000-0002-1825-0097']) {
+      component.search(value)
+      fixture.detectChanges()
+      expect(
+        fixture.nativeElement.querySelector('#invitation-error')
+      ).toBeNull()
+      expect(
+        fixture.nativeElement
+          .querySelector('app-alert-message[type="warning"]')
+          .textContent.trim()
+      ).toBe(
+        'No results found. Please try a different email address or ORCID iD.'
+      )
+    }
   })
 })

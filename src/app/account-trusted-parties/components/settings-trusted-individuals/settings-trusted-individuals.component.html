@@ -48,10 +48,14 @@
       </span>
       <span
         *ngIf="notice.status === 'DECLINED' && notice.lookupType === 'EMAIL'"
-        i18n="@@delegateInvitation.noticeDeclinedEmail"
-        >Your delegate invitation to {{ notice.enteredEmail }} was
-        declined.</span
       >
+        <ng-container i18n="@@delegateInvitation.noticeDeclinedOrcidPrefix"
+          >Your delegate invitation to</ng-container
+        >&nbsp;{{ notice.enteredEmail }}&nbsp;<ng-container
+          i18n="@@delegateInvitation.noticeDeclinedOrcidSuffix"
+          >was declined.</ng-container
+        >
+      </span>
       <span
         *ngIf="notice.status === 'DECLINED' && notice.lookupType !== 'EMAIL'"
       >
@@ -71,9 +75,14 @@
       </span>
       <span
         *ngIf="notice.status === 'EXPIRED' && notice.lookupType === 'EMAIL'"
-        i18n="@@delegateInvitation.noticeExpiredEmail"
-        >Your delegate invitation to {{ notice.enteredEmail }} expired.</span
       >
+        <ng-container i18n="@@delegateInvitation.noticeDeclinedOrcidPrefix"
+          >Your delegate invitation to</ng-container
+        >&nbsp;{{ notice.enteredEmail }}&nbsp;<ng-container
+          i18n="@@delegateInvitation.noticeExpiredSuffix"
+          >expired.</ng-container
+        >
+      </span>
       <span
         *ngIf="notice.status === 'EXPIRED' && notice.lookupType !== 'EMAIL'"
         i18n="@@delegateInvitation.noticeExpiredOrcid"
