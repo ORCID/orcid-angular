@@ -75,6 +75,48 @@ describe('SettingsTrustedIndividualsComponent', () => {
     expect(notice.querySelector('strong')).toBeNull()
   })
 
+  it('shows the standard declined notice for an expired ORCID invitation', () => {
+    component.$trustedIndividuals = of([])
+    component.notices = [
+      {
+        invitationId: 43,
+        status: 'EXPIRED',
+        lookupType: 'ORCID',
+        recipientName: 'Public Person',
+        recipientOrcid: '0000-0002-1825-0097',
+      },
+    ]
+    fixture.detectChanges()
+
+    const notice = fixture.nativeElement.querySelector('.notice-content')
+    const noticeText = notice.textContent.replace(/\s+/g, ' ').trim()
+    expect(noticeText).toContain(
+      'Public Person (0000-0002-1825-0097) has declined your account delegate invitation.'
+    )
+    expect(noticeText).not.toContain('expired')
+  })
+
+  it('shows the standard declined notice with only the entered email for an expired email invitation', () => {
+    component.$trustedIndividuals = of([])
+    component.notices = [
+      {
+        invitationId: 44,
+        status: 'EXPIRED',
+        lookupType: 'EMAIL',
+        enteredEmail: 'delegate@example.org',
+      },
+    ]
+    fixture.detectChanges()
+
+    const notice = fixture.nativeElement.querySelector('.notice-content')
+    const noticeText = notice.textContent.replace(/\s+/g, ' ').trim()
+    expect(noticeText).toContain(
+      'delegate@example.org has declined your account delegate invitation.'
+    )
+    expect(noticeText).not.toContain('0000-')
+    expect(noticeText).not.toContain('expired')
+  })
+
   it('only removes an outcome notice after successful acknowledgement', () => {
     component.notices = [
       {
