@@ -9,6 +9,11 @@ import { Subject } from 'rxjs'
 import { takeUntil } from 'rxjs/operators'
 import { PlatformInfoService } from 'src/app/cdk/platform-info'
 import {
+  EMAIL_REGEXP,
+  ORCID_REGEXP_CASE_INSENSITIVE,
+  ORCID_URI_REGEXP,
+} from 'src/app/constants'
+import {
   AccountTrustedIndividualsService,
   DelegateInvitationSearchRequest,
   DelegateInvitationSearchResult,
@@ -33,8 +38,12 @@ export class SettingsTrustedIndividualsSearchComponent
   loading = false
   error = ''
   errorValue = ''
+  searchError = false
   success = false
   sentTo = ''
+  sentLookupType: 'ORCID' | 'EMAIL' | null = null
+  sentName = ''
+  sentOrcid = ''
   result: DelegateInvitationSearchResult | null = null
   request: DelegateInvitationSearchRequest | null = null
 
@@ -57,24 +66,29 @@ export class SettingsTrustedIndividualsSearchComponent
     this.request = null
     this.error = ''
     this.errorValue = ''
+    this.searchError = false
     this.success = false
+    this.sentLookupType = null
+    this.sentName = ''
+    this.sentOrcid = ''
   }
 
   search(value: string): void {
     if (this.loading) return
     this.inputChanged()
+    this.searchError = true
     const input = (value || '').trim()
     let request: DelegateInvitationSearchRequest
     if (input.includes('@')) {
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input)) {
-        this.error = $localize`:@@account.invitationInvalidEmail:Enter a valid email address.`
+      if (!EMAIL_REGEXP.test(input)) {
+        this.error = $localize`:@@account.invitationInvalidEmail:Please enter a valid email address`
         return
       }
       request = { lookupType: 'EMAIL', value: input }
     } else {
-      const orcid = input.toUpperCase()
+      const orcid = this.normalizeOrcid(input)
       if (!this.validOrcid(orcid)) {
-        this.error = $localize`:@@account.invitationInvalidOrcid:Enter a valid ORCID iD or email address.`
+        this.error = $localize`:@@account.invitationInvalidOrcid:Please enter a valid ORCID iD`
         return
       }
       request = { lookupType: 'ORCID', value: orcid }
@@ -90,8 +104,11 @@ export class SettingsTrustedIndividualsSearchComponent
             this.request = request
             this.result = result
           } else {
-            this.error = this.statusMessage(result.status)
-            this.errorValue = this.valueFor(result.status, request.value)
+            this.searchError = result.status !== 'NOT_FOUND'
+            this.error =
+              result.status === 'INVALID'
+                ? this.invalidMessage(request.lookupType)
+                : this.statusMessage(result.status)
           }
         },
         error: () => {
@@ -103,16 +120,23 @@ export class SettingsTrustedIndividualsSearchComponent
 
   send(): void {
     if (!this.request || this.loading) return
+    const sentRequest = this.request
+    const sentResult = this.result
     this.loading = true
     this.error = ''
+    this.errorValue = ''
+    this.searchError = false
     this.account
-      .sendInvitation(this.request)
+      .sendInvitation(sentRequest)
       .pipe(takeUntil(this.destroy))
       .subscribe({
         next: (response) => {
           this.loading = false
           if (response.status === 'SENT') {
-            this.sentTo = this.request.value
+            this.sentTo = sentRequest.value
+            this.sentLookupType = sentRequest.lookupType
+            this.sentName = sentResult?.publicName || ''
+            this.sentOrcid = sentResult?.orcid || sentRequest.value
             this.result = null
             this.request = null
             this.success = true
@@ -121,7 +145,12 @@ export class SettingsTrustedIndividualsSearchComponent
             this.errorValue = this.valueFor(response.status, this.request.value)
             this.result = null
             this.request = null
-            this.error = this.statusMessage(response.status)
+            this.error =
+              response.status === 'ACTIVE_INVITATION'
+                ? $localize`:@@account.invitationSendPending:An invitation is already pending for`
+                : response.status === 'ALREADY_DELEGATE'
+                ? $localize`:@@account.invitationSendAlreadyDelegate:An account delegate already exists for`
+                : this.statusMessage(response.status)
           }
         },
         error: () => {
@@ -129,6 +158,46 @@ export class SettingsTrustedIndividualsSearchComponent
           this.error = this.statusMessage('ERROR')
         },
       })
+  }
+
+  private normalizeOrcid(value: string): string {
+    let identifier = value
+    const uri = value.replace(/^https?:\/\//i, '')
+    if (new RegExp(`^(?:${ORCID_URI_REGEXP.source})$`, 'i').test(uri)) {
+      try {
+        const url = new URL(`https://${uri}`)
+        if (
+          ![
+            'orcid.org',
+            'qa.orcid.org',
+            'sandbox.orcid.org',
+            'dev.orcid.org',
+            'localhost',
+          ].includes(url.hostname) ||
+          url.username ||
+          url.password ||
+          url.search ||
+          url.hash
+        )
+          return ''
+        identifier = uri.slice(uri.indexOf('/') + 1)
+      } catch {
+        return ''
+      }
+    }
+    if (
+      !new RegExp(`^(?:${ORCID_REGEXP_CASE_INSENSITIVE.source})$`, 'i').test(
+        identifier
+      )
+    )
+      return ''
+    const digits = identifier.replace(/[- ]/g, '').toUpperCase()
+    return digits.length === 16
+      ? `${digits.slice(0, 4)}-${digits.slice(4, 8)}-${digits.slice(
+          8,
+          12
+        )}-${digits.slice(12)}`
+      : ''
   }
 
   private validOrcid(value: string): boolean {
@@ -151,16 +220,22 @@ export class SettingsTrustedIndividualsSearchComponent
       case 'INVALID':
         return $localize`:@@account.invitationInvalid:Enter a valid ORCID iD or email address.`
       case 'NOT_FOUND':
-        return $localize`:@@account.invitationNotFound:No matching ORCID record was found.`
+        return $localize`:@@account.invitationNotFound:No results found. Please try a different email address or ORCID iD.`
       case 'SELF':
-        return $localize`:@@account.invitationSelf:You cannot invite yourself.`
+        return $localize`:@@account.invitationSelf:You can't add yourself as a trusted individual`
       case 'ACTIVE_INVITATION':
-        return $localize`:@@account.invitationPending:An invitation is already pending for`
+        return $localize`:@@account.invitationPending:This user has an active delegate invitation from you already`
       case 'ALREADY_DELEGATE':
-        return $localize`:@@account.invitationAlreadyDelegate:An account delegate already exists for`
+        return $localize`:@@account.invitationAlreadyDelegate:This user is already an account delegate for your ORCID record`
       default:
         return $localize`:@@account.invitationError:Something went wrong. Please try again.`
     }
+  }
+
+  private invalidMessage(lookupType: string): string {
+    return lookupType === 'EMAIL'
+      ? $localize`:@@account.invitationInvalidEmail:Please enter a valid email address`
+      : $localize`:@@account.invitationInvalidOrcid:Please enter a valid ORCID iD`
   }
 
   ngOnDestroy(): void {

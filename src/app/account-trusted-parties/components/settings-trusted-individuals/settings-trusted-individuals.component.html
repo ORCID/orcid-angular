@@ -47,38 +47,31 @@
         >
       </span>
       <span
-        *ngIf="notice.status === 'DECLINED' && notice.lookupType === 'EMAIL'"
-        i18n="@@delegateInvitation.noticeDeclinedEmail"
-        >Your delegate invitation to {{ notice.enteredEmail }} was
-        declined.</span
+        *ngIf="
+          (notice.status === 'DECLINED' || notice.status === 'EXPIRED') &&
+          notice.lookupType === 'EMAIL'
+        "
       >
+        <strong>{{ notice.enteredEmail }}</strong
+        >&nbsp;<ng-container i18n="@@delegateInvitation.noticeHasDeclined"
+          >has declined your account delegate invitation.</ng-container
+        >
+      </span>
       <span
-        *ngIf="notice.status === 'DECLINED' && notice.lookupType !== 'EMAIL'"
+        *ngIf="
+          (notice.status === 'DECLINED' || notice.status === 'EXPIRED') &&
+          notice.lookupType !== 'EMAIL'
+        "
       >
-        <ng-container i18n="@@delegateInvitation.noticeDeclinedOrcidPrefix"
-          >Your delegate invitation to</ng-container
-        >&nbsp;<strong *ngIf="notice.recipientName">{{
-          notice.recipientName
-        }}</strong
+        <strong *ngIf="notice.recipientName">{{ notice.recipientName }}</strong
         ><ng-container *ngIf="notice.recipientName && notice.recipientOrcid"
           >&nbsp;</ng-container
         ><ng-container *ngIf="notice.recipientOrcid"
           >({{ notice.recipientOrcid }})</ng-container
-        >&nbsp;<ng-container
-          i18n="@@delegateInvitation.noticeDeclinedOrcidSuffix"
-          >was declined.</ng-container
+        >&nbsp;<ng-container i18n="@@delegateInvitation.noticeHasDeclined"
+          >has declined your account delegate invitation.</ng-container
         >
       </span>
-      <span
-        *ngIf="notice.status === 'EXPIRED' && notice.lookupType === 'EMAIL'"
-        i18n="@@delegateInvitation.noticeExpiredEmail"
-        >Your delegate invitation to {{ notice.enteredEmail }} expired.</span
-      >
-      <span
-        *ngIf="notice.status === 'EXPIRED' && notice.lookupType !== 'EMAIL'"
-        i18n="@@delegateInvitation.noticeExpiredOrcid"
-        >Your delegate invitation sent to an ORCID iD expired.</span
-      >
     </div>
   </app-alert-message>
 

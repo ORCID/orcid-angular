@@ -94,8 +94,12 @@ button.mobile {
   }
 }
 
-.invite-button mat-icon {
-  margin-inline-end: 8px;
+.invite-button {
+  font-weight: normal;
+
+  mat-icon {
+    margin-inline-end: 8px;
+  }
 }
 
 .invitation-alert {
