@@ -1,3 +1,7 @@
+## v3.26.18 - 2026-12-10
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.17...v3.26.18)
+
 ## v3.26.17 - 2026-12-10
 
 [Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.16...v3.26.17)
