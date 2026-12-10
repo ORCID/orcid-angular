@@ -18,6 +18,7 @@ import {
   DelegateInvitationSearchRequest,
   DelegateInvitationSearchResult,
 } from 'src/app/core/account-trusted-individuals/account-trusted-individuals.service'
+import { UserService } from 'src/app/core'
 
 @Component({
   selector: 'app-settings-trusted-individuals-search',
@@ -36,6 +37,7 @@ export class SettingsTrustedIndividualsSearchComponent
   isMobile: boolean
   searchValue = ''
   loading = false
+  canInvite = false
   error = ''
   errorValue = ''
   searchError = false
@@ -49,7 +51,8 @@ export class SettingsTrustedIndividualsSearchComponent
 
   constructor(
     private account: AccountTrustedIndividualsService,
-    private platform: PlatformInfoService
+    private platform: PlatformInfoService,
+    private user: UserService
   ) {}
 
   ngOnInit(): void {
@@ -58,6 +61,12 @@ export class SettingsTrustedIndividualsSearchComponent
       .pipe(takeUntil(this.destroy))
       .subscribe((platform) => {
         this.isMobile = platform.columns4 || platform.columns8
+      })
+    this.user
+      .getUserSession()
+      .pipe(takeUntil(this.destroy))
+      .subscribe((session) => {
+        this.canInvite = session.userInfo?.IS_LOCKED === 'false'
       })
   }
 
@@ -119,7 +128,7 @@ export class SettingsTrustedIndividualsSearchComponent
   }
 
   send(): void {
-    if (!this.request || this.loading) return
+    if (!this.request || this.loading || !this.canInvite) return
     const sentRequest = this.request
     const sentResult = this.result
     this.loading = true
