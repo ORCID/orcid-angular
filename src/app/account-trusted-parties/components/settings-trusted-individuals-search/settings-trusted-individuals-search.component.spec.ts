@@ -16,13 +16,15 @@ import { UserService } from '../../../core'
 
 import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
 import { FormsModule } from '@angular/forms'
-import { of, throwError } from 'rxjs'
+import { BehaviorSubject, of, throwError } from 'rxjs'
 
 describe('SettingsTrustedIndividualsSearchComponent', () => {
   let component: SettingsTrustedIndividualsSearchComponent
   let fixture: ComponentFixture<SettingsTrustedIndividualsSearchComponent>
+  let session: BehaviorSubject<any>
 
   beforeEach(async () => {
+    session = new BehaviorSubject({ userInfo: { IS_LOCKED: 'false' } })
     await TestBed.configureTestingModule({
       imports: [
         HttpClientTestingModule,
@@ -35,7 +37,7 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
         WINDOW_PROVIDERS,
         AccountTrustedIndividualsService,
         SearchService,
-        UserService,
+        { provide: UserService, useValue: { getUserSession: () => session } },
         PlatformInfoService,
         ErrorHandlerService,
         SnackbarService,
@@ -55,6 +57,28 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy()
+  })
+
+  it('allows searching but disables sending while the account is locked', () => {
+    session.next({ userInfo: { IS_LOCKED: 'true' } })
+    const service = TestBed.inject(AccountTrustedIndividualsService)
+    const search = spyOn(service, 'searchInvitation').and.returnValue(
+      of({ status: 'FOUND', orcid: '0000-0002-1825-0097' })
+    )
+    const send = spyOn(service, 'sendInvitation')
+    component.search('0000-0002-1825-0097')
+    fixture.detectChanges()
+    expect(search).toHaveBeenCalled()
+    expect(
+      fixture.nativeElement.querySelector('.invite-button').disabled
+    ).toBeTrue()
+    component.send()
+    expect(send).not.toHaveBeenCalled()
+    session.next({ userInfo: { IS_LOCKED: 'false' } })
+    fixture.detectChanges()
+    expect(
+      fixture.nativeElement.querySelector('.invite-button').disabled
+    ).toBeFalse()
   })
 
   it('rejects invalid email and malformed ORCID without searching', () => {
