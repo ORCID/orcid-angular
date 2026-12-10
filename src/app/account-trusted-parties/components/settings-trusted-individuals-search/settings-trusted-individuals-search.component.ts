@@ -66,7 +66,8 @@ export class SettingsTrustedIndividualsSearchComponent
       .getUserSession()
       .pipe(takeUntil(this.destroy))
       .subscribe((session) => {
-        this.canInvite = session.userInfo?.IS_LOCKED === 'false'
+        this.canInvite =
+          !!session.userInfo && session.userInfo.LOCKED !== 'true'
       })
   }
 

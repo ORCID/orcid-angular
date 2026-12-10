@@ -24,7 +24,7 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
   let session: BehaviorSubject<any>
 
   beforeEach(async () => {
-    session = new BehaviorSubject({ userInfo: { IS_LOCKED: 'false' } })
+    session = new BehaviorSubject({ userInfo: { LOCKED: 'false' } })
     await TestBed.configureTestingModule({
       imports: [
         HttpClientTestingModule,
@@ -60,7 +60,7 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
   })
 
   it('allows searching but disables sending while the account is locked', () => {
-    session.next({ userInfo: { IS_LOCKED: 'true' } })
+    session.next({ userInfo: { LOCKED: 'true' } })
     const service = TestBed.inject(AccountTrustedIndividualsService)
     const search = spyOn(service, 'searchInvitation').and.returnValue(
       of({ status: 'FOUND', orcid: '0000-0002-1825-0097' })
@@ -74,7 +74,7 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
     ).toBeTrue()
     component.send()
     expect(send).not.toHaveBeenCalled()
-    session.next({ userInfo: { IS_LOCKED: 'false' } })
+    session.next({ userInfo: { LOCKED: 'false' } })
     fixture.detectChanges()
     expect(
       fixture.nativeElement.querySelector('.invite-button').disabled
