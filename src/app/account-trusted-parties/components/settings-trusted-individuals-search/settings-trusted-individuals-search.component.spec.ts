@@ -57,14 +57,14 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
     expect(component).toBeTruthy()
   })
 
-  it('rejects invalid email and ORCID checksum without searching', () => {
+  it('rejects invalid email and malformed ORCID without searching', () => {
     const search = spyOn(
       TestBed.inject(AccountTrustedIndividualsService),
       'searchInvitation'
     )
     component.search('person@invalid')
     expect(component.error).toBeTruthy()
-    component.search('0000-0002-1825-0098')
+    component.search('0000-0002-1825-009')
     expect(component.error).toBeTruthy()
     expect(search).not.toHaveBeenCalled()
   })
@@ -151,7 +151,7 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
     for (const value of [
       'https://example.org/0000-0002-1825-0097',
       'https://orcid.org.example.org/0000-0002-1825-0097',
-      'https://orcid.org/0000-0002-1825-0098',
+      'https://orcid.org/0000-0002-1825-009',
       'https://orcid.org/0000-0002-1825-0097/extra',
       'https://evil-orcid.org/0000-0002-1825-0097',
       'https://localhost/extra/0000-0002-1825-0097',
@@ -307,7 +307,7 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
     )
     const inlineCases = [
       ['person@invalid', 'Please enter a valid email address'],
-      ['0000-0002-1825-0098', 'Please enter a valid ORCID iD'],
+      ['0000-0002-1825-009', 'Please enter a valid ORCID iD'],
     ]
     for (const [value, message] of inlineCases) {
       component.search(value)
@@ -342,7 +342,12 @@ describe('SettingsTrustedIndividualsSearchComponent', () => {
       ).toBeNull()
     }
     search.and.returnValue(of({ status: 'NOT_FOUND' }))
-    for (const value of ['person@example.org', '0000-0002-1825-0097']) {
+    for (const value of [
+      'person@example.org',
+      '0000-0002-1825-0097',
+      '0101-0101-0101-0101',
+      'https://dev.orcid.org/0101-0101-0101-0101',
+    ]) {
       component.search(value)
       fixture.detectChanges()
       expect(
