@@ -124,7 +124,7 @@
     mat-stroked-button
     class="invite-button"
     (click)="send()"
-    [disabled]="loading"
+    [disabled]="loading || !canInvite"
   >
     <mat-icon>person_add_alt</mat-icon>
     <ng-container i18n="@@account.invitationSend"
