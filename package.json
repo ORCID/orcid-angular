@@ -97,7 +97,7 @@
     "@types/xml2js": "^0.4.4",
     "caniuse-lite": "^1.0.30001733",
     "git-repo-info": "^2.1.1",
-    "glob": "^7.1.6",
+    "glob": "^14.0.6",
     "gulp": "^4.0.2",
     "husky": "^9.1.7",
     "jasmine-core": "~3.8.0",
