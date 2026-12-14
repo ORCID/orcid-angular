@@ -40,7 +40,7 @@ describe('ResetPasswordComponent', () => {
   let component: ResetPasswordComponent
   let fixture: ComponentFixture<ResetPasswordComponent>
 
-  async function setupWithTokenErrors(errors: string[]) {
+  async function setupWithTokenErrors(errors: string[], canResend = false) {
     await TestBed.configureTestingModule({
       imports: [
         HttpClientTestingModule,
@@ -68,7 +68,7 @@ describe('ResetPasswordComponent', () => {
         {
           provide: ActivatedRoute,
           useValue: {
-            data: of({ tokenVerification: { errors } }),
+            data: of({ tokenVerification: { errors, canResend } }),
             queryParams: of({}),
             snapshot: { params: { key: 'a-token' } },
           },
@@ -155,6 +155,9 @@ describe('ResetPasswordComponent', () => {
     expect(fixture.nativeElement.textContent).toContain(
       'Password and iD recovery'
     )
+    expect(fixture.nativeElement.textContent).not.toContain(
+      'Send a new password reset link'
+    )
   })
 
   it('shows the expired panel when the token has expired', async () => {
@@ -162,6 +165,59 @@ describe('ResetPasswordComponent', () => {
     expect(component.expiredPasswordResetToken).toBeTrue()
     expect(fixture.nativeElement.textContent).toContain(
       'Your password reset link has expired'
+    )
+    expect(fixture.nativeElement.textContent).not.toContain(
+      'Send a new password reset link'
+    )
+  })
+
+  it('shows the resend action only when the latest expired link is eligible', async () => {
+    await setupWithTokenErrors(['expiredPasswordResetToken'], true)
+
+    expect(fixture.nativeElement.textContent).toContain(
+      'Send a new password reset link'
+    )
+    expect(fixture.nativeElement.textContent).toContain(
+      'Password and iD recovery'
+    )
+  })
+
+  it('shows an anonymous confirmation after a successful resend', async () => {
+    await setupWithTokenErrors(['expiredPasswordResetToken'], true)
+    const recovery = TestBed.inject(PasswordRecoveryService)
+    spyOn(recovery, 'resendPasswordResetEmail').and.returnValue(
+      of({ status: 'sent' })
+    )
+
+    component.resendPasswordResetLink()
+    fixture.detectChanges()
+
+    expect(fixture.nativeElement.textContent).toContain(
+      'We have sent a new password reset link'
+    )
+    expect(fixture.nativeElement.textContent).toContain('spam folder')
+    expect(fixture.nativeElement.textContent).toContain('Back to sign in')
+    expect(fixture.nativeElement.textContent).not.toContain('a-token')
+  })
+
+  it('shows a recovery fallback when resend is unavailable', async () => {
+    await setupWithTokenErrors(['expiredPasswordResetToken'], true)
+    const recovery = TestBed.inject(PasswordRecoveryService)
+    spyOn(recovery, 'resendPasswordResetEmail').and.returnValue(
+      of({ status: 'unavailable' })
+    )
+
+    component.resendPasswordResetLink()
+    fixture.detectChanges()
+
+    expect(fixture.nativeElement.textContent).toContain(
+      'We could not send a new link'
+    )
+    expect(fixture.nativeElement.textContent).toContain(
+      'Password and iD recovery'
+    )
+    expect(fixture.nativeElement.textContent).not.toContain(
+      'Send a new password reset link'
     )
   })
 
