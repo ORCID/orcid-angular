@@ -43,6 +43,7 @@
       </trans-unit>
       <trans-unit id="e15ee48fadebbd525500ca4e1f464a77df119703" datatype="html" resname="e15ee48fadebbd525500ca4e1f464a77df119703">
         <source>We could not verify your account. Check your password and authentication code and try again.</source>
+        <target>Wir konnten Ihr Konto nicht verifizieren. Überprüfen Sie Ihr Passwort und Ihren Authentifizierungscode und versuchen Sie es erneut.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/orcid-registry-ui/src/lib/components/auth-challenge/auth-challenge.component.html</context>
           <context context-type="linenumber">41,44</context>
@@ -2489,6 +2490,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSearchTitle" datatype="html" resname="account.invitationSearchTitle">
         <source>Add an account delegate</source>
+        <target>Kontobevollmächtigten hinzufügen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">4</context>
@@ -2496,6 +2498,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSearchDescription" datatype="html" resname="account.invitationSearchDescription">
         <source>Enter an email address or ORCID iD to find an ORCID user to add as an account delegate</source>
+        <target>Geben Sie eine E-Mail-Adresse oder eine ORCID-ID ein, um einen ORCID-Nutzer zu finden, der als Kontobevollmächtigter hinzugefügt werden soll</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">6,9</context>
@@ -2503,6 +2506,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSearchLabel" datatype="html" resname="account.invitationSearchLabel">
         <source>ORCID iD or email address</source>
+        <target>ORCID-ID oder E-Mail-Adresse</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">18</context>
@@ -2518,6 +2522,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSentTo" datatype="html" resname="account.invitationSentTo">
         <source>An account delegate invitation has been sent to</source>
+        <target>Eine Einladung, Kontobevollmächtiger zu werden, wurde verschickt. Empfänger:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">78</context>
@@ -2525,6 +2530,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSend" datatype="html" resname="account.invitationSend">
         <source>Invite as delegate</source>
+        <target>Einladen, Bevollmächtigter zu werden</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">131</context>
@@ -2544,6 +2550,7 @@
       </trans-unit>
       <trans-unit id="account.invitationInvalidOrcid" datatype="html" resname="account.invitationInvalidOrcid">
         <source>Please enter a valid ORCID iD</source>
+        <target>Bitte geben Sie eine gültige ORCID-ID ein</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">101</context>
@@ -2555,6 +2562,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSendPending" datatype="html" resname="account.invitationSendPending">
         <source>An invitation is already pending for</source>
+        <target>Es gibt bereits eine ausstehende Einladung für</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">160</context>
@@ -2562,6 +2570,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSendAlreadyDelegate" datatype="html" resname="account.invitationSendAlreadyDelegate">
         <source>An account delegate already exists for</source>
+        <target>Es gibt bereits einen Kontobevollmächtigten für</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">162</context>
@@ -2569,6 +2578,7 @@
       </trans-unit>
       <trans-unit id="account.invitationInvalid" datatype="html" resname="account.invitationInvalid">
         <source>Enter a valid ORCID iD or email address.</source>
+        <target>Bitte geben Sie eine gültige ORCID-ID oder E-Mail-Adresse ein.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">226</context>
@@ -2576,6 +2586,7 @@
       </trans-unit>
       <trans-unit id="account.invitationNotFound" datatype="html" resname="account.invitationNotFound">
         <source>No results found. Please try a different email address or ORCID iD.</source>
+        <target>Keine Ergebnisse gefunden. Bitte versuchen Sie es mit einer anderen E-Mail-Adresse oder ORCID-ID.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">228</context>
@@ -2591,6 +2602,7 @@
       </trans-unit>
       <trans-unit id="account.invitationPending" datatype="html" resname="account.invitationPending">
         <source>This user has an active delegate invitation from you already</source>
+        <target>Dieser Nutzer hat bereits eine aktive Einladung, Kontobevollmächtigter für Sie zu werden</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">232</context>
@@ -2598,6 +2610,7 @@
       </trans-unit>
       <trans-unit id="account.invitationAlreadyDelegate" datatype="html" resname="account.invitationAlreadyDelegate">
         <source>This user is already an account delegate for your ORCID record</source>
+        <target>Dieser Nutzer ist bereits Kontobevollmächtigter für Ihren ORCID-Eintrag</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">234</context>
@@ -2637,6 +2650,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.noticeError" datatype="html" resname="delegateInvitation.noticeError">
         <source>Unable to load or dismiss invitation notices. Please try again.</source>
+        <target>Die Einladungsbenachrichtigungen konnten nicht geladen oder verworfen werden. Bitte versuchen Sie es erneut.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
           <context context-type="linenumber">29,31</context>
@@ -2644,6 +2658,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.noticeAddedAsDelegate" datatype="html" resname="delegateInvitation.noticeAddedAsDelegate">
         <source>has been added as an account delegate</source>
+        <target>wurde als Kontobevollmächtigter hinzugefügt</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
           <context context-type="linenumber">46</context>
@@ -2651,6 +2666,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.noticeHasDeclined" datatype="html" resname="delegateInvitation.noticeHasDeclined">
         <source>has declined your account delegate invitation.</source>
+        <target>hat Ihre Einladung, Kontobevollmächtigter zu werden, abgelehnt.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
           <context context-type="linenumber">57</context>
@@ -2782,6 +2798,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseAcceptedFor" datatype="html" resname="delegateInvitation.responseAcceptedFor">
         <source>You are now an account delegate for</source>
+        <target>Sie sind jetzt Kontobevollmächtigter für</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">25</context>
@@ -2789,6 +2806,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseDeclinedFrom" datatype="html" resname="delegateInvitation.responseDeclinedFrom">
         <source>You have declined an account delegate invitation from</source>
+        <target>Sie haben die Einladung, Kontobevollmächtigter zu werden, abgelehnt. Konto: </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">37</context>
@@ -2796,6 +2814,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseExpired" datatype="html" resname="delegateInvitation.responseExpired">
         <source>This delegate invitation has expired.</source>
+        <target>Diese Einladung, Kontobevollmächtiger zu werden, ist abgelaufen.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">50</context>
@@ -2803,6 +2822,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseAlreadyHandled" datatype="html" resname="delegateInvitation.responseAlreadyHandled">
         <source>This delegate invitation is no longer active.</source>
+        <target>Diese Einladung, Kontobevollmächtiger zu werden, ist nicht mehr aktiv.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">55</context>
@@ -2810,6 +2830,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseWrongAccount" datatype="html" resname="delegateInvitation.responseWrongAccount">
         <source>There is a problem with your account delegate invitation. Please check you are signed in to the invited account.</source>
+        <target>Es gibt ein Problem mit Ihrer Einladung, Kontobevollmächtigter zu werden. Bitte überprüfen Sie, ob Sie mit dem Konto angemeldet sind, das eingeladen wurde.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">60,61</context>
@@ -2817,6 +2838,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseInvalidLink" datatype="html" resname="delegateInvitation.responseInvalidLink">
         <source>There is a problem with your account delegate invitation. Please try the invitation link again.</source>
+        <target>Es gibt ein Problem mit Ihrer Einladung, Kontobevollmächtigter zu werden. Bitte versuchen Sie erneut, auf den Einladungslink zu klicken.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">72,73</context>
@@ -5206,6 +5228,7 @@
       </trans-unit>
       <trans-unit id="account.recoveryPhoneCountryNotEnabled.interstitial" datatype="html" resname="account.recoveryPhoneCountryNotEnabled.interstitial">
         <source>We are currently unable to send SMS to the selected country. Please try a different phone number.</source>
+        <target>Wir können aktuell keine SMS an dieses Land schicken. Bitte versuchen Sie es mit einer anderen Telefonnummer.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/cdk/recovery-phone-form/recovery-phone-form.component.ts</context>
           <context context-type="linenumber">465</context>
@@ -5213,6 +5236,7 @@
       </trans-unit>
       <trans-unit id="account.recoveryPhoneCountryNotEnabled" datatype="html" resname="account.recoveryPhoneCountryNotEnabled">
         <source>We are currently unable to send SMS to the selected country. Please try a different phone number.</source>
+        <target>Wir können aktuell keine SMS an dieses Land schicken. Bitte versuchen Sie es mit einer anderen Telefonnummer.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/cdk/recovery-phone-form/recovery-phone-form.component.ts</context>
           <context context-type="linenumber">467</context>
@@ -16177,6 +16201,7 @@
       </trans-unit>
       <trans-unit id="works.resolvingIdentifier" datatype="html" resname="works.resolvingIdentifier">
         <source>Checking identifier…</source>
+        <target>Kennung wird überprüft …</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-external-identifiers-edit/work-external-identifiers-edit.component.html</context>
           <context context-type="linenumber">172,174</context>
@@ -17176,6 +17201,7 @@
       </trans-unit>
       <trans-unit id="works.addFromDOI" datatype="html" resname="works.addFromDOI">
         <source>Works - Add work with a DOI</source>
+        <target>Werke – Werk mittels DOI hinzufügen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">6,8</context>
@@ -17199,6 +17225,7 @@
       </trans-unit>
       <trans-unit id="works.retrieveDetailsFrom" datatype="html" resname="works.retrieveDetailsFrom">
         <source>You can retrieve work details from:</source>
+        <target>Sie können die folgenden Methoden verwenden, um die Details eines Werkes abzurufen:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">96,98</context>
@@ -17210,6 +17237,11 @@
           <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
           <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
         </source>
+        <target>
+          Eine vollständige DOI-URL – https://doi.org/10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">101,102</context>
@@ -17221,6 +17253,11 @@
           <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
           <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
         </source>
+        <target>
+          Die DOI-Kennung an sich – 10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">104,105</context>
@@ -17232,6 +17269,11 @@
           <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
           <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
         </source>
+        <target>
+          Eine URL eines Verlags – https://www.verlag.com/doi/10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">107,109</context>
@@ -17247,6 +17289,7 @@
       </trans-unit>
       <trans-unit id="works.doiOrPublisherUrl" datatype="html" resname="works.doiOrPublisherUrl">
         <source>DOI or publisher URL</source>
+        <target>DOI- oder Verlags-URL</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">126,128</context>
@@ -17766,6 +17809,7 @@
       </trans-unit>
       <trans-unit id="register.captchaRequired" datatype="html" resname="register.captchaRequired">
         <source>Please complete the verification challenge</source>
+        <target>Bitte schließen Sie die Sicherheitsabfrage ab</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
           <context context-type="linenumber">18</context>
@@ -17773,6 +17817,7 @@
       </trans-unit>
       <trans-unit id="register.captchaChallengeFailed" datatype="html" resname="register.captchaChallengeFailed">
         <source>Verification failed. Please try again.</source>
+        <target>Verfizierung fehlgeschlagen. Bitte versuchen Sie es erneut.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
           <context context-type="linenumber">47,49</context>
@@ -17780,6 +17825,7 @@
       </trans-unit>
       <trans-unit id="register.retryVerification" datatype="html" resname="register.retryVerification">
         <source>Retry verification</source>
+        <target>Verifizierung erneut versuchen</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
           <context context-type="linenumber">58,60</context>
