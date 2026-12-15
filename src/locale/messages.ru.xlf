@@ -2610,6 +2610,7 @@
       </trans-unit>
       <trans-unit id="account.invitationAlreadyDelegate" datatype="html" resname="account.invitationAlreadyDelegate">
         <source>This user is already an account delegate for your ORCID record</source>
+        <target>Этот пользователь уже представляет аккаунт для вашего профиля ORCID</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">234</context>
@@ -2649,6 +2650,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.noticeError" datatype="html" resname="delegateInvitation.noticeError">
         <source>Unable to load or dismiss invitation notices. Please try again.</source>
+        <target>Не удалось загрузить или закрыть уведомления о приглашении. Повторите попытку.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
           <context context-type="linenumber">29,31</context>
@@ -2656,6 +2658,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.noticeAddedAsDelegate" datatype="html" resname="delegateInvitation.noticeAddedAsDelegate">
         <source>has been added as an account delegate</source>
+        <target>добавлен как представитель аккаунта</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
           <context context-type="linenumber">46</context>
@@ -2663,6 +2666,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.noticeHasDeclined" datatype="html" resname="delegateInvitation.noticeHasDeclined">
         <source>has declined your account delegate invitation.</source>
+        <target>отклоняет приглашение стать представителем аккаунта.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
           <context context-type="linenumber">57</context>
@@ -2794,6 +2798,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseAcceptedFor" datatype="html" resname="delegateInvitation.responseAcceptedFor">
         <source>You are now an account delegate for</source>
+        <target>Вы представляете аккаунт для пользователя</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">25</context>
@@ -2801,6 +2806,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseDeclinedFrom" datatype="html" resname="delegateInvitation.responseDeclinedFrom">
         <source>You have declined an account delegate invitation from</source>
+        <target>Вы отклонили приглашение стать представителем аккаунта от пользователя</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">37</context>
@@ -2808,6 +2814,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseExpired" datatype="html" resname="delegateInvitation.responseExpired">
         <source>This delegate invitation has expired.</source>
+        <target>Приглашение стать представителем аккаунта больше не действует.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">50</context>
@@ -2815,6 +2822,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseAlreadyHandled" datatype="html" resname="delegateInvitation.responseAlreadyHandled">
         <source>This delegate invitation is no longer active.</source>
+        <target>Приглашение стать представителем аккаунта больше не активно.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">55</context>
@@ -2822,6 +2830,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseWrongAccount" datatype="html" resname="delegateInvitation.responseWrongAccount">
         <source>There is a problem with your account delegate invitation. Please check you are signed in to the invited account.</source>
+        <target>Возникла проблема с приглашением стать представителем аккаунта. Проверьте, вошли ли вы в аккаунт, которому отправлено приглашение.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">60,61</context>
@@ -2829,6 +2838,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseInvalidLink" datatype="html" resname="delegateInvitation.responseInvalidLink">
         <source>There is a problem with your account delegate invitation. Please try the invitation link again.</source>
+        <target>Возникла проблема с приглашением стать представителем аккаунта. Попробуйте перейти по пригласительной ссылке еще раз.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">72,73</context>
@@ -5218,6 +5228,7 @@
       </trans-unit>
       <trans-unit id="account.recoveryPhoneCountryNotEnabled.interstitial" datatype="html" resname="account.recoveryPhoneCountryNotEnabled.interstitial">
         <source>We are currently unable to send SMS to the selected country. Please try a different phone number.</source>
+        <target>Сейчас мы не можем отправить SMS в выбранную страну. Укажите другой номер телефона.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/cdk/recovery-phone-form/recovery-phone-form.component.ts</context>
           <context context-type="linenumber">465</context>
@@ -5225,6 +5236,7 @@
       </trans-unit>
       <trans-unit id="account.recoveryPhoneCountryNotEnabled" datatype="html" resname="account.recoveryPhoneCountryNotEnabled">
         <source>We are currently unable to send SMS to the selected country. Please try a different phone number.</source>
+        <target>Сейчас мы не можем отправить SMS в выбранную страну. Укажите другой номер телефона.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/cdk/recovery-phone-form/recovery-phone-form.component.ts</context>
           <context context-type="linenumber">467</context>
@@ -16189,6 +16201,7 @@
       </trans-unit>
       <trans-unit id="works.resolvingIdentifier" datatype="html" resname="works.resolvingIdentifier">
         <source>Checking identifier…</source>
+        <target>Проверяем идентификатор…</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-external-identifiers-edit/work-external-identifiers-edit.component.html</context>
           <context context-type="linenumber">172,174</context>
@@ -17188,6 +17201,7 @@
       </trans-unit>
       <trans-unit id="works.addFromDOI" datatype="html" resname="works.addFromDOI">
         <source>Works - Add work with a DOI</source>
+        <target>Работы - добавить работу с DOI</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">6,8</context>
@@ -17211,6 +17225,7 @@
       </trans-unit>
       <trans-unit id="works.retrieveDetailsFrom" datatype="html" resname="works.retrieveDetailsFrom">
         <source>You can retrieve work details from:</source>
+        <target>Вы можете получить сведения о работе из:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">96,98</context>
@@ -17222,6 +17237,11 @@
           <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
           <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
         </source>
+        <target>
+          Полная ссылка DOI: https://doi.org/10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">101,102</context>
@@ -17233,6 +17253,11 @@
           <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
           <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
         </source>
+        <target>
+          Значение идентификатора DOI: 10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">104,105</context>
@@ -17244,6 +17269,11 @@
           <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
           <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
         </source>
+        <target>
+          Ссылка издателя: https://www.publisher.com/doi/10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">107,109</context>
@@ -17259,6 +17289,7 @@
       </trans-unit>
       <trans-unit id="works.doiOrPublisherUrl" datatype="html" resname="works.doiOrPublisherUrl">
         <source>DOI or publisher URL</source>
+        <target>Ссылка DOI или издателя</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">126,128</context>
@@ -17778,6 +17809,7 @@
       </trans-unit>
       <trans-unit id="register.captchaRequired" datatype="html" resname="register.captchaRequired">
         <source>Please complete the verification challenge</source>
+        <target>Завершите проверочное задание</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
           <context context-type="linenumber">18</context>
@@ -17785,6 +17817,7 @@
       </trans-unit>
       <trans-unit id="register.captchaChallengeFailed" datatype="html" resname="register.captchaChallengeFailed">
         <source>Verification failed. Please try again.</source>
+        <target>Не удалось пройти проверку. Повторите попытку.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
           <context context-type="linenumber">47,49</context>
@@ -17792,6 +17825,7 @@
       </trans-unit>
       <trans-unit id="register.retryVerification" datatype="html" resname="register.retryVerification">
         <source>Retry verification</source>
+        <target>Повторить попытку</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
           <context context-type="linenumber">58,60</context>

@@ -2498,7 +2498,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSearchDescription" datatype="html" resname="account.invitationSearchDescription">
         <source>Enter an email address or ORCID iD to find an ORCID user to add as an account delegate</source>
-        <target>輸入電子郵件地址或 ORCID iD，以搜尋要新增為帳戶代理人的 ORCID 使用者</target>
+        <target>輸入電子郵件地址或 ORCID iD，找到要新增為帳戶代理人的 ORCID 使用者</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">6,9</context>
@@ -2522,7 +2522,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSentTo" datatype="html" resname="account.invitationSentTo">
         <source>An account delegate invitation has been sent to</source>
-        <target>已將帳戶代理人邀請發送至</target>
+        <target>已將帳戶代理人邀請傳送至</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">78</context>
@@ -2562,7 +2562,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSendPending" datatype="html" resname="account.invitationSendPending">
         <source>An invitation is already pending for</source>
-        <target>已有邀請待處理，對象為</target>
+        <target>已有邀請待處理，對象為：</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">160</context>
@@ -2570,7 +2570,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSendAlreadyDelegate" datatype="html" resname="account.invitationSendAlreadyDelegate">
         <source>An account delegate already exists for</source>
-        <target>以下對象已存在帳戶代理人</target>
+        <target>以下對象已有帳戶代理人：</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">162</context>
@@ -2586,7 +2586,7 @@
       </trans-unit>
       <trans-unit id="account.invitationNotFound" datatype="html" resname="account.invitationNotFound">
         <source>No results found. Please try a different email address or ORCID iD.</source>
-        <target>查無結果，請嘗試輸入其他電子郵件地址或 ORCID iD。</target>
+        <target>找不到結果，請嘗試輸入其他電子郵件地址或 ORCID iD。</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">228</context>
@@ -2602,7 +2602,7 @@
       </trans-unit>
       <trans-unit id="account.invitationPending" datatype="html" resname="account.invitationPending">
         <source>This user has an active delegate invitation from you already</source>
-        <target>此使用者已收到您發出的有效代理人邀請</target>
+        <target>此使用者已收到您傳送的有效代理人邀請</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">232</context>
@@ -2666,7 +2666,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.noticeHasDeclined" datatype="html" resname="delegateInvitation.noticeHasDeclined">
         <source>has declined your account delegate invitation.</source>
-        <target>已拒絕您發出的帳戶代理人邀請。</target>
+        <target>已拒絕您的帳戶代理人邀請。</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
           <context context-type="linenumber">57</context>
@@ -2798,7 +2798,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseAcceptedFor" datatype="html" resname="delegateInvitation.responseAcceptedFor">
         <source>You are now an account delegate for</source>
-        <target>您已成為以下帳戶的代理人</target>
+        <target>您已成為以下使用者的帳戶代理人：</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">25</context>
@@ -2806,7 +2806,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseDeclinedFrom" datatype="html" resname="delegateInvitation.responseDeclinedFrom">
         <source>You have declined an account delegate invitation from</source>
-        <target>您已拒絕以下帳戶發出的帳戶代理人邀請</target>
+        <target>您已拒絕以下使用者的帳戶代理人邀請：</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">37</context>
@@ -2830,7 +2830,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseWrongAccount" datatype="html" resname="delegateInvitation.responseWrongAccount">
         <source>There is a problem with your account delegate invitation. Please check you are signed in to the invited account.</source>
-        <target>您的帳戶代理人邀請出現問題，請確認您目前登入的是受邀請的帳戶。</target>
+        <target>您的帳戶代理人邀請發生問題，請確認您目前登入的是受邀請的帳戶。</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">60,61</context>
@@ -2838,7 +2838,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseInvalidLink" datatype="html" resname="delegateInvitation.responseInvalidLink">
         <source>There is a problem with your account delegate invitation. Please try the invitation link again.</source>
-        <target>您的帳戶代理人邀請出現問題，請重新點選邀請連結。</target>
+        <target>您的帳戶代理人邀請發生問題，請再次點選邀請連結。</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">72,73</context>
@@ -17201,7 +17201,7 @@
       </trans-unit>
       <trans-unit id="works.addFromDOI" datatype="html" resname="works.addFromDOI">
         <source>Works - Add work with a DOI</source>
-        <target>成果 - 透過 DOI 新增成果</target>
+        <target>著作 - 新增具 DOI 的著作</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">6,8</context>
@@ -17225,7 +17225,7 @@
       </trans-unit>
       <trans-unit id="works.retrieveDetailsFrom" datatype="html" resname="works.retrieveDetailsFrom">
         <source>You can retrieve work details from:</source>
-        <target>您可以從以下來源取得工作成果詳細資訊：</target>
+        <target>您可以從以下來源取得著作詳細資訊：</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">96,98</context>
@@ -17809,7 +17809,7 @@
       </trans-unit>
       <trans-unit id="register.captchaRequired" datatype="html" resname="register.captchaRequired">
         <source>Please complete the verification challenge</source>
-        <target>請完成驗證程序</target>
+        <target>請完成驗證查問</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
           <context context-type="linenumber">18</context>
@@ -17825,7 +17825,7 @@
       </trans-unit>
       <trans-unit id="register.retryVerification" datatype="html" resname="register.retryVerification">
         <source>Retry verification</source>
-        <target>重新嘗試驗證</target>
+        <target>再次驗證</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
           <context context-type="linenumber">58,60</context>

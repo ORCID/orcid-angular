@@ -43,6 +43,7 @@
       </trans-unit>
       <trans-unit id="e15ee48fadebbd525500ca4e1f464a77df119703" datatype="html" resname="e15ee48fadebbd525500ca4e1f464a77df119703">
         <source>We could not verify your account. Check your password and authentication code and try again.</source>
+        <target>Hesabınızı doğrulayamadık. Parolanızı ve kimlik doğrulama kodunuzu kontrol edip tekrar deneyin.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/orcid-registry-ui/src/lib/components/auth-challenge/auth-challenge.component.html</context>
           <context context-type="linenumber">41,44</context>
@@ -2489,6 +2490,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSearchTitle" datatype="html" resname="account.invitationSearchTitle">
         <source>Add an account delegate</source>
+        <target>Bir hesap temsilcisi ekleyin</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">4</context>
@@ -2496,6 +2498,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSearchDescription" datatype="html" resname="account.invitationSearchDescription">
         <source>Enter an email address or ORCID iD to find an ORCID user to add as an account delegate</source>
+        <target>Hesap temsilcisi olarak eklemek üzere bir ORCID kullanıcısını bulmak için bir e-posta adresi veya ORCID kimliği girin</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">6,9</context>
@@ -2503,6 +2506,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSearchLabel" datatype="html" resname="account.invitationSearchLabel">
         <source>ORCID iD or email address</source>
+        <target>ORCID kimliği veya e-posta adresi</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">18</context>
@@ -2518,6 +2522,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSentTo" datatype="html" resname="account.invitationSentTo">
         <source>An account delegate invitation has been sent to</source>
+        <target>Şu kişiye bir hesap temsilcisi daveti gönderildi:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">78</context>
@@ -2525,6 +2530,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSend" datatype="html" resname="account.invitationSend">
         <source>Invite as delegate</source>
+        <target>Temsilci olarak davet et</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">131</context>
@@ -2544,6 +2550,7 @@
       </trans-unit>
       <trans-unit id="account.invitationInvalidOrcid" datatype="html" resname="account.invitationInvalidOrcid">
         <source>Please enter a valid ORCID iD</source>
+        <target>Lütfen geçerli bir ORCID kimliği girin</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">101</context>
@@ -2555,6 +2562,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSendPending" datatype="html" resname="account.invitationSendPending">
         <source>An invitation is already pending for</source>
+        <target>Şu kişi için zaten bekleyen bir davet var:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">160</context>
@@ -2562,6 +2570,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSendAlreadyDelegate" datatype="html" resname="account.invitationSendAlreadyDelegate">
         <source>An account delegate already exists for</source>
+        <target>Şu kişi zaten bir hesap temsilcisi var:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">162</context>
@@ -2569,6 +2578,7 @@
       </trans-unit>
       <trans-unit id="account.invitationInvalid" datatype="html" resname="account.invitationInvalid">
         <source>Enter a valid ORCID iD or email address.</source>
+        <target>Geçerli bir ORCID kimliği veya e-posta adresi girin.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">226</context>
@@ -2576,6 +2586,7 @@
       </trans-unit>
       <trans-unit id="account.invitationNotFound" datatype="html" resname="account.invitationNotFound">
         <source>No results found. Please try a different email address or ORCID iD.</source>
+        <target>Sonuç bulunamadı. Lütfen farklı bir e-posta adresi veya ORCID kimliği deneyin.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">228</context>
@@ -2591,6 +2602,7 @@
       </trans-unit>
       <trans-unit id="account.invitationPending" datatype="html" resname="account.invitationPending">
         <source>This user has an active delegate invitation from you already</source>
+        <target>Bu kullanıcı sizden zaten geçerli bir temsilci daveti almış</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">232</context>
@@ -2598,6 +2610,7 @@
       </trans-unit>
       <trans-unit id="account.invitationAlreadyDelegate" datatype="html" resname="account.invitationAlreadyDelegate">
         <source>This user is already an account delegate for your ORCID record</source>
+        <target>Bu kullanıcı, ORCID kaydınız için zaten bir hesap temsilcisi</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">234</context>
@@ -2637,6 +2650,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.noticeError" datatype="html" resname="delegateInvitation.noticeError">
         <source>Unable to load or dismiss invitation notices. Please try again.</source>
+        <target>Davet bildirimleri yüklenemiyor veya kapatılamıyor. Lütfen tekrar deneyin.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
           <context context-type="linenumber">29,31</context>
@@ -2644,6 +2658,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.noticeAddedAsDelegate" datatype="html" resname="delegateInvitation.noticeAddedAsDelegate">
         <source>has been added as an account delegate</source>
+        <target>hesap temsilcisi olarak eklendi</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
           <context context-type="linenumber">46</context>
@@ -2651,6 +2666,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.noticeHasDeclined" datatype="html" resname="delegateInvitation.noticeHasDeclined">
         <source>has declined your account delegate invitation.</source>
+        <target>hesap temsilcisi davetinizi reddetti.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
           <context context-type="linenumber">57</context>
@@ -2782,6 +2798,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseAcceptedFor" datatype="html" resname="delegateInvitation.responseAcceptedFor">
         <source>You are now an account delegate for</source>
+        <target>Artık şu kişinin hesap temsilcisisiniz:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">25</context>
@@ -2789,6 +2806,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseDeclinedFrom" datatype="html" resname="delegateInvitation.responseDeclinedFrom">
         <source>You have declined an account delegate invitation from</source>
+        <target>Şu kişiden gelen hesap temsilcisi davetini reddettiniz:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">37</context>
@@ -2796,6 +2814,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseExpired" datatype="html" resname="delegateInvitation.responseExpired">
         <source>This delegate invitation has expired.</source>
+        <target>Bu hesap temsilcisi davetinin süresi doldu.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">50</context>
@@ -2803,6 +2822,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseAlreadyHandled" datatype="html" resname="delegateInvitation.responseAlreadyHandled">
         <source>This delegate invitation is no longer active.</source>
+        <target>Bu hesap temsilcisi daveti artık geçerli değil.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">55</context>
@@ -2810,6 +2830,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseWrongAccount" datatype="html" resname="delegateInvitation.responseWrongAccount">
         <source>There is a problem with your account delegate invitation. Please check you are signed in to the invited account.</source>
+        <target>Hesap temsilcisi davetinizde bir sorun var. Lütfen davetin gönderildiği hesapla giriş yaptığınızdan emin olun.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">60,61</context>
@@ -2817,6 +2838,7 @@
       </trans-unit>
       <trans-unit id="delegateInvitation.responseInvalidLink" datatype="html" resname="delegateInvitation.responseInvalidLink">
         <source>There is a problem with your account delegate invitation. Please try the invitation link again.</source>
+        <target>Hesap temsilcisi davetinizde bir sorun var. Lütfen davet bağlantısını tekrar deneyin.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
           <context context-type="linenumber">72,73</context>
@@ -5206,6 +5228,7 @@
       </trans-unit>
       <trans-unit id="account.recoveryPhoneCountryNotEnabled.interstitial" datatype="html" resname="account.recoveryPhoneCountryNotEnabled.interstitial">
         <source>We are currently unable to send SMS to the selected country. Please try a different phone number.</source>
+        <target>Seçilen ülkeye şu anda SMS gönderemiyoruz. Lütfen farklı bir telefon numarası deneyin.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/cdk/recovery-phone-form/recovery-phone-form.component.ts</context>
           <context context-type="linenumber">465</context>
@@ -5213,6 +5236,7 @@
       </trans-unit>
       <trans-unit id="account.recoveryPhoneCountryNotEnabled" datatype="html" resname="account.recoveryPhoneCountryNotEnabled">
         <source>We are currently unable to send SMS to the selected country. Please try a different phone number.</source>
+        <target>Seçilen ülkeye şu anda SMS gönderemiyoruz. Lütfen farklı bir telefon numarası deneyin.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/cdk/recovery-phone-form/recovery-phone-form.component.ts</context>
           <context context-type="linenumber">467</context>
@@ -16177,6 +16201,7 @@
       </trans-unit>
       <trans-unit id="works.resolvingIdentifier" datatype="html" resname="works.resolvingIdentifier">
         <source>Checking identifier…</source>
+        <target>Tanımlayıcı kontrol ediliyor…</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-external-identifiers-edit/work-external-identifiers-edit.component.html</context>
           <context context-type="linenumber">172,174</context>
@@ -17176,6 +17201,7 @@
       </trans-unit>
       <trans-unit id="works.addFromDOI" datatype="html" resname="works.addFromDOI">
         <source>Works - Add work with a DOI</source>
+        <target>Çalışmalar - Bir DOI ile çalışma ekleyin</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">6,8</context>
@@ -17199,6 +17225,7 @@
       </trans-unit>
       <trans-unit id="works.retrieveDetailsFrom" datatype="html" resname="works.retrieveDetailsFrom">
         <source>You can retrieve work details from:</source>
+        <target>Şuradan çalışma ayrıntılarını alabilirsiniz:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">96,98</context>
@@ -17210,6 +17237,11 @@
           <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
           <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
         </source>
+        <target>
+          Tam DOI URL&apos;si - https://doi.org/10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">101,102</context>
@@ -17221,6 +17253,11 @@
           <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
           <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
         </source>
+        <target>
+          DOI tanımlayıcı değeri - 10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">104,105</context>
@@ -17232,6 +17269,11 @@
           <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
           <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
         </source>
+        <target>
+          Yayıncı URL&apos;si - https://www.publisher.com/doi/10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">107,109</context>
@@ -17247,6 +17289,7 @@
       </trans-unit>
       <trans-unit id="works.doiOrPublisherUrl" datatype="html" resname="works.doiOrPublisherUrl">
         <source>DOI or publisher URL</source>
+        <target>DOI veya yayıncı URL&apos;si</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">126,128</context>
@@ -17766,6 +17809,7 @@
       </trans-unit>
       <trans-unit id="register.captchaRequired" datatype="html" resname="register.captchaRequired">
         <source>Please complete the verification challenge</source>
+        <target>Lütfen doğrulama sınamasını tamamlayın</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
           <context context-type="linenumber">18</context>
@@ -17773,6 +17817,7 @@
       </trans-unit>
       <trans-unit id="register.captchaChallengeFailed" datatype="html" resname="register.captchaChallengeFailed">
         <source>Verification failed. Please try again.</source>
+        <target>Doğrulama başarısız. Lütfen tekrar deneyin.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
           <context context-type="linenumber">47,49</context>
@@ -17780,6 +17825,7 @@
       </trans-unit>
       <trans-unit id="register.retryVerification" datatype="html" resname="register.retryVerification">
         <source>Retry verification</source>
+        <target>Doğrulamayı tekrar dene</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
           <context context-type="linenumber">58,60</context>
