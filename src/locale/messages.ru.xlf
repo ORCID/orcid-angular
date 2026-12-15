@@ -43,6 +43,7 @@
       </trans-unit>
       <trans-unit id="e15ee48fadebbd525500ca4e1f464a77df119703" datatype="html" resname="e15ee48fadebbd525500ca4e1f464a77df119703">
         <source>We could not verify your account. Check your password and authentication code and try again.</source>
+        <target>Не удалось подтвердить аккаунт. Проверьте пароль и код аутентификации, а затем попробуйте снова.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/orcid-registry-ui/src/lib/components/auth-challenge/auth-challenge.component.html</context>
           <context context-type="linenumber">41,44</context>
@@ -2489,6 +2490,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSearchTitle" datatype="html" resname="account.invitationSearchTitle">
         <source>Add an account delegate</source>
+        <target>Добавьте представителя аккаунта</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">4</context>
@@ -2496,6 +2498,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSearchDescription" datatype="html" resname="account.invitationSearchDescription">
         <source>Enter an email address or ORCID iD to find an ORCID user to add as an account delegate</source>
+        <target>Введите ORCID iD или адрес электронной почты, чтобы найти пользователя и сделать его представителем аккаунта.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">6,9</context>
@@ -2503,6 +2506,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSearchLabel" datatype="html" resname="account.invitationSearchLabel">
         <source>ORCID iD or email address</source>
+        <target>ORCID iD или адрес эл. почты</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">18</context>
@@ -2518,6 +2522,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSentTo" datatype="html" resname="account.invitationSentTo">
         <source>An account delegate invitation has been sent to</source>
+        <target>Приглашение стать представителем аккаунта отправлено пользователю</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">78</context>
@@ -2525,6 +2530,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSend" datatype="html" resname="account.invitationSend">
         <source>Invite as delegate</source>
+        <target>Отправить приглашение</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">131</context>
@@ -2544,6 +2550,7 @@
       </trans-unit>
       <trans-unit id="account.invitationInvalidOrcid" datatype="html" resname="account.invitationInvalidOrcid">
         <source>Please enter a valid ORCID iD</source>
+        <target>Введите действительный ORCID iD</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">101</context>
@@ -2555,6 +2562,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSendPending" datatype="html" resname="account.invitationSendPending">
         <source>An invitation is already pending for</source>
+        <target>Приглашение ожидает ответа</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">160</context>
@@ -2562,6 +2570,7 @@
       </trans-unit>
       <trans-unit id="account.invitationSendAlreadyDelegate" datatype="html" resname="account.invitationSendAlreadyDelegate">
         <source>An account delegate already exists for</source>
+        <target>Пользователь уже представляет аккаунт</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">162</context>
@@ -2569,6 +2578,7 @@
       </trans-unit>
       <trans-unit id="account.invitationInvalid" datatype="html" resname="account.invitationInvalid">
         <source>Enter a valid ORCID iD or email address.</source>
+        <target>Введите действительный ORCID iD или адрес эл. почты.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">226</context>
@@ -2576,6 +2586,7 @@
       </trans-unit>
       <trans-unit id="account.invitationNotFound" datatype="html" resname="account.invitationNotFound">
         <source>No results found. Please try a different email address or ORCID iD.</source>
+        <target>Ничего не найдено. Попробуйте другой адрес эл. почты или ORCID iD.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">228</context>
@@ -2591,6 +2602,7 @@
       </trans-unit>
       <trans-unit id="account.invitationPending" datatype="html" resname="account.invitationPending">
         <source>This user has an active delegate invitation from you already</source>
+        <target>Вы уже отправили приглашение этому пользователю</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
           <context context-type="linenumber">232</context>

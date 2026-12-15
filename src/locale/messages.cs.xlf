@@ -17201,7 +17201,7 @@
       </trans-unit>
       <trans-unit id="works.addFromDOI" datatype="html" resname="works.addFromDOI">
         <source>Works - Add work with a DOI</source>
-        <target>Díla – Přidat dílo pomocí DOI</target>
+        <target>Práce – Přidat práce pomocí DOI</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">6,8</context>
@@ -17225,7 +17225,7 @@
       </trans-unit>
       <trans-unit id="works.retrieveDetailsFrom" datatype="html" resname="works.retrieveDetailsFrom">
         <source>You can retrieve work details from:</source>
-        <target>Údaje o díle lze načíst z těchto zdrojů:</target>
+        <target>Údaje o práci lze načíst z těchto zdrojů:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">96,98</context>
