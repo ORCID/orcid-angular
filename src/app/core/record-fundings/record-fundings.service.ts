@@ -168,7 +168,7 @@ export class RecordFundingsService {
           runtimeEnvironment.API_WEB +
             'fundings/disambiguated/name/' +
             org +
-            '?limit=100&funders-only=true',
+            '?limit=100',
           {
             headers: this.headers,
           }
