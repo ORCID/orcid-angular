@@ -167,6 +167,9 @@ describe('ResetPasswordComponent', () => {
       'Your password reset link has expired'
     )
     expect(fixture.nativeElement.textContent).not.toContain(
+      'You can request a new password reset link below.'
+    )
+    expect(fixture.nativeElement.textContent).not.toContain(
       'Send a new password reset link'
     )
   })
@@ -176,6 +179,15 @@ describe('ResetPasswordComponent', () => {
 
     expect(fixture.nativeElement.textContent).toContain(
       'Send a new password reset link'
+    )
+    expect(fixture.nativeElement.textContent).toContain(
+      'You can request a new password reset link below.'
+    )
+    expect(fixture.nativeElement.textContent).toContain(
+      'The new link will be sent to all email addresses previously used.'
+    )
+    expect(fixture.nativeElement.textContent).toContain(
+      'You can also request a new link from'
     )
     expect(fixture.nativeElement.textContent).toContain(
       'Password and iD recovery'
@@ -192,12 +204,17 @@ describe('ResetPasswordComponent', () => {
     component.resendPasswordResetLink()
     fixture.detectChanges()
 
-    expect(fixture.nativeElement.textContent).toContain(
-      'We have sent a new password reset link'
+    const confirmationText = fixture.nativeElement.textContent
+      .replace(/\s+/g, ' ')
+      .trim()
+    expect(confirmationText).toContain(
+      'A new password reset link has been sent to the previously specified email addresses.'
     )
-    expect(fixture.nativeElement.textContent).toContain('spam folder')
-    expect(fixture.nativeElement.textContent).toContain('Back to sign in')
-    expect(fixture.nativeElement.textContent).not.toContain('a-token')
+    expect(confirmationText).toContain(
+      'If you do not receive the new link within 10 minutes, please check your spam folder.'
+    )
+    expect(confirmationText).toContain('Back to sign in')
+    expect(confirmationText).not.toContain('a-token')
   })
 
   it('shows a recovery fallback when resend is unavailable', async () => {
