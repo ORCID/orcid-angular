@@ -23,7 +23,7 @@ export const environment: EnvironmentInterface = {
     'https://s3.us-east-2.amazonaws.com/orcid-search-and-link.orcid.org',
   NEW_RELIC_APP: '772335825',
   ONE_TRUST: '5a6d60d3-b085-4e48-8afa-d707c7afc419',
-  COOKIE_YES: '',
+  COOKIE_YES: '4ac8137b2f99bb16ed1b003dee17e9ab',
   LANGUAGE_MENU_OPTIONS: {
     ar: 'العربية',
     cs: 'Čeština',

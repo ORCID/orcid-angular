@@ -28,6 +28,12 @@ export const TogglzFlag = {
   OAUTH_RECOVERY_PHONE_INTERSTITIAL: 'OAUTH_RECOVERY_PHONE_INTERSTITIAL',
   /** Real User Monitoring / session recording (supports percentage 0–100 via FEATURE_PERCENTAGE). */
   RUM: 'RUM',
+  /**
+   * CookieYes instead of OneTrust as the consent manager (PD-15237). Read
+   * before bootstrap by scripts/onetrust.runtime.js, which treats only "true"
+   * or "100" as on: no percentages.
+   */
+  COOKIE_YES_CONSENT: 'COOKIE_YES_CONSENT',
 } as const
 
 export type TogglzFlag = (typeof TogglzFlag)[keyof typeof TogglzFlag]

@@ -11,10 +11,11 @@ export enum QaFlag {
    */
   recoveryPhoneElevationTtlMillis = 'recoveryPhoneElevationTtlMillis',
   /**
-   * Loads CookieYes instead of OneTrust in this browser (OPS-2428). Read by
-   * scripts/onetrust.runtime.js before bootstrap, so it applies on the next
-   * page load, and only on a QA or development host whose environment carries
-   * a COOKIE_YES key.
+   * Overrides the COOKIE_YES_CONSENT flag in this browser (PD-15237): 'true'
+   * loads CookieYes, 'false' (from ?cookieyes=false) loads OneTrust, and no
+   * value follows the flag. Read by scripts/onetrust.runtime.js before
+   * bootstrap, so it applies on the next page load, and only on a QA or
+   * development host. setQAflag(…, false) removes it.
    */
   useCookieYesConsent = 'useCookieYesConsent',
 }
