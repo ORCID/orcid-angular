@@ -43,6 +43,7 @@
       </trans-unit>
       <trans-unit id="e15ee48fadebbd525500ca4e1f464a77df119703" datatype="html" resname="e15ee48fadebbd525500ca4e1f464a77df119703">
         <source>We could not verify your account. Check your password and authentication code and try again.</source>
+        <target>Не удалось подтвердить аккаунт. Проверьте пароль и код аутентификации, а затем попробуйте снова.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">projects/orcid-registry-ui/src/lib/components/auth-challenge/auth-challenge.component.html</context>
           <context context-type="linenumber">41,44</context>
@@ -641,7 +642,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-modal/work-modal.component.html</context>
-          <context context-type="linenumber">64,66</context>
+          <context context-type="linenumber">65,67</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-bibtex-modal/work-bibtex-modal.component.html</context>
@@ -959,12 +960,20 @@
           <context context-type="linenumber">61</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
+          <context context-type="linenumber">105</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/account-trusted-individuals/account-trusted-individuals.service.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">111</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/search/search.service.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">36</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/core/trusted-individuals/trusted-individuals.service.ts</context>
@@ -1512,19 +1521,19 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">95</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
-          <context context-type="linenumber">106,108</context>
+          <context context-type="linenumber">155,157</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">95</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
-          <context context-type="linenumber">94,96</context>
+          <context context-type="linenumber">156,158</context>
         </context-group>
       </trans-unit>
       <trans-unit id="account.youHaventAdded" datatype="html" resname="account.youHaventAdded">
@@ -1760,7 +1769,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-modal/work-modal.component.html</context>
-          <context context-type="linenumber">54,56</context>
+          <context context-type="linenumber">55,57</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work/modals/works-visibility-modal/works-visibility-modal.component.html</context>
@@ -2296,7 +2305,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sign-in/components/form-sign-in/form-sign-in.component.ts</context>
-          <context context-type="linenumber">170</context>
+          <context context-type="linenumber">171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="account.addAccessTrustedIndividuals" datatype="html" resname="account.addAccessTrustedIndividuals">
@@ -2358,14 +2367,6 @@
           <context context-type="sourcefile">src/app/account-trusted-parties/components/dialog-add-trusted-individuals/dialog-add-trusted-individuals.component.html</context>
           <context context-type="linenumber">38,40</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
-          <context context-type="linenumber">82,83</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
-          <context context-type="linenumber">142,143</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="account.revokeAccessTrustedIndividuals" datatype="html" resname="account.revokeAccessTrustedIndividuals">
         <source>Revoke access - Trusted individual</source>
@@ -2396,19 +2397,19 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
-          <context context-type="linenumber">66,67</context>
+          <context context-type="linenumber">115,116</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
-          <context context-type="linenumber">126,127</context>
+          <context context-type="linenumber">175,176</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
-          <context context-type="linenumber">54,55</context>
+          <context context-type="linenumber">116,117</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
-          <context context-type="linenumber">114,115</context>
+          <context context-type="linenumber">176,177</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/cdk/account-panel/settings-panels/settings-panels.component.html</context>
@@ -2487,121 +2488,145 @@
           <context context-type="linenumber">22,25</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="account.searchForOrcidUser" datatype="html" resname="account.searchForOrcidUser">
-        <source>Search for ORCID users to add as trusted individuals</source>
-        <target>Найдите пользователей ORCID, чтобы добавить их в качестве доверенных лиц.</target>
+      <trans-unit id="account.invitationSearchTitle" datatype="html" resname="account.invitationSearchTitle">
+        <source>Add an account delegate</source>
+        <target>Добавьте представителя аккаунта</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
           <context context-type="linenumber">4</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="account.searchOrcidTrusted" datatype="html" resname="account.searchOrcidTrusted">
-        <source>Search ORCID for trusted individuals</source>
-        <target>Найдите в ORCID доверенных лиц</target>
+      <trans-unit id="account.invitationSearchDescription" datatype="html" resname="account.invitationSearchDescription">
+        <source>Enter an email address or ORCID iD to find an ORCID user to add as an account delegate</source>
+        <target>Введите ORCID iD или адрес электронной почты, чтобы найти пользователя и сделать его представителем аккаунта.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
-          <context context-type="linenumber">27,29</context>
+          <context context-type="linenumber">6,9</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="account.name" datatype="html" resname="account.name">
-        <source>Name</source>
-        <target>Имя:</target>
+      <trans-unit id="account.invitationSearchLabel" datatype="html" resname="account.invitationSearchLabel">
+        <source>ORCID iD or email address</source>
+        <target>ORCID iD или адрес эл. почты</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
-          <context context-type="linenumber">44</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
-          <context context-type="linenumber">100</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
-          <context context-type="linenumber">84</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
-          <context context-type="linenumber">21</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
-          <context context-type="linenumber">72</context>
+          <context context-type="linenumber">18</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="account.orcidId" datatype="html" resname="account.orcidId">
-        <source>ORCID iD</source>
-        <target>ORCID iD</target>
+      <trans-unit id="account.invitationSearchButton" datatype="html" resname="account.invitationSearchButton">
+        <source>Search</source>
+        <target>Поиск</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
-          <context context-type="linenumber">49</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
-          <context context-type="linenumber">108,110</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
-          <context context-type="linenumber">36</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
-          <context context-type="linenumber">91,93</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
-          <context context-type="linenumber">23</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
-          <context context-type="linenumber">79,81</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="account.noResultFoundTrustedInd" datatype="html" resname="account.noResultFoundTrustedInd">
-        <source>No results found. Please edit your search terms.</source>
-        <target>Поиск не дал результатов Скорректируйте условия поиска.</target>
+      <trans-unit id="account.invitationSentTo" datatype="html" resname="account.invitationSentTo">
+        <source>An account delegate invitation has been sent to</source>
+        <target>Приглашение стать представителем аккаунта отправлено пользователю</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
-          <context context-type="linenumber">170,172</context>
+          <context context-type="linenumber">78</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="search.paginator" datatype="html" resname="search.paginator">
-        <source>paginator</source>
-        <target>пагинатор</target>
+      <trans-unit id="account.invitationSend" datatype="html" resname="account.invitationSend">
+        <source>Invite as delegate</source>
+        <target>Отправить приглашение</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.html</context>
+          <context context-type="linenumber">131</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="account.invitationInvalidEmail" datatype="html" resname="account.invitationInvalidEmail">
+        <source>Please enter a valid email address</source>
+        <target>Введите действительный адрес электронной почты</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="linenumber">94</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/search/pages/search/search.component.ts</context>
-          <context context-type="linenumber">25</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/locale/i18n.pseudo.component.html</context>
-          <context context-type="linenumber">221</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="account.searchIndividualsPlaceHolder" datatype="html" resname="account.searchIndividualsPlaceHolder">
-        <source>ORCID iD, email address, or names</source>
-        <target>ORCID iD, адрес электронной почты или имя</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">242</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="account.alreadyAdded" datatype="html" resname="account.alreadyAdded">
-        <source>You already added this user</source>
-        <target>Вы уже добавили этого пользователя</target>
+      <trans-unit id="account.invitationInvalidOrcid" datatype="html" resname="account.invitationInvalidOrcid">
+        <source>Please enter a valid ORCID iD</source>
+        <target>Введите действительный ORCID iD</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
-          <context context-type="linenumber">57</context>
+          <context context-type="linenumber">101</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
+          <context context-type="linenumber">243</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="account.invitationSendPending" datatype="html" resname="account.invitationSendPending">
+        <source>An invitation is already pending for</source>
+        <target>Приглашение ожидает ответа</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="account.invitationSendAlreadyDelegate" datatype="html" resname="account.invitationSendAlreadyDelegate">
+        <source>An account delegate already exists for</source>
+        <target>Пользователь уже представляет аккаунт</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
+          <context context-type="linenumber">162</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="account.invitationInvalid" datatype="html" resname="account.invitationInvalid">
+        <source>Enter a valid ORCID iD or email address.</source>
+        <target>Введите действительный ORCID iD или адрес эл. почты.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
+          <context context-type="linenumber">226</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="account.invitationNotFound" datatype="html" resname="account.invitationNotFound">
+        <source>No results found. Please try a different email address or ORCID iD.</source>
+        <target>Ничего не найдено. Попробуйте другой адрес эл. почты или ORCID iD.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
+          <context context-type="linenumber">228</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="account.invitationSelf" datatype="html" resname="account.invitationSelf">
+        <source>You can&apos;t add yourself as a trusted individual</source>
+        <target>Вы не можете добавить себя в качестве доверенного лица</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
+          <context context-type="linenumber">230</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="account.invitationPending" datatype="html" resname="account.invitationPending">
+        <source>This user has an active delegate invitation from you already</source>
+        <target>Вы уже отправили приглашение этому пользователю</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
+          <context context-type="linenumber">232</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="account.invitationAlreadyDelegate" datatype="html" resname="account.invitationAlreadyDelegate">
+        <source>This user is already an account delegate for your ORCID record</source>
+        <target>Этот пользователь уже представляет аккаунт для вашего профиля ORCID</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
+          <context context-type="linenumber">234</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="account.invitationError" datatype="html" resname="account.invitationError">
+        <source>Something went wrong. Please try again.</source>
+        <target>Что-то пошло не так. Повторите попытку.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
+          <context context-type="linenumber">236</context>
         </context-group>
       </trans-unit>
       <trans-unit id="account.trustedIndividuals" datatype="html" resname="account.trustedIndividuals">
         <source>Trusted individuals</source>
         <target>Доверенные лица</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals-search/settings-trusted-individuals-search.component.ts</context>
-          <context context-type="linenumber">60</context>
-        </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
           <context context-type="linenumber">6,8</context>
@@ -2623,12 +2648,76 @@
           <context context-type="linenumber">25</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="delegateInvitation.noticeError" datatype="html" resname="delegateInvitation.noticeError">
+        <source>Unable to load or dismiss invitation notices. Please try again.</source>
+        <target>Не удалось загрузить или закрыть уведомления о приглашении. Повторите попытку.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
+          <context context-type="linenumber">29,31</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="delegateInvitation.noticeAddedAsDelegate" datatype="html" resname="delegateInvitation.noticeAddedAsDelegate">
+        <source>has been added as an account delegate</source>
+        <target>добавлен как представитель аккаунта</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="delegateInvitation.noticeHasDeclined" datatype="html" resname="delegateInvitation.noticeHasDeclined">
+        <source>has declined your account delegate invitation.</source>
+        <target>отклоняет приглашение стать представителем аккаунта.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
+          <context context-type="linenumber">57</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="account.trustedIndividual" datatype="html" resname="account.trustedIndividual">
         <source>Trusted individual</source>
         <target>Доверенные исследователи</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">83</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="account.orcidId" datatype="html" resname="account.orcidId">
+        <source>ORCID iD</source>
+        <target>ORCID iD</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
+          <context context-type="linenumber">140,142</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
+          <context context-type="linenumber">85</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
+          <context context-type="linenumber">141,143</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="account.name" datatype="html" resname="account.name">
+        <source>Name</source>
+        <target>Имя:</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
+          <context context-type="linenumber">133</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
+          <context context-type="linenumber">83</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
+          <context context-type="linenumber">134</context>
         </context-group>
       </trans-unit>
       <trans-unit id="account.youHavenAddAnyTrusted" datatype="html" resname="account.youHavenAddAnyTrusted">
@@ -2636,7 +2725,7 @@
         <target>Вы еще не добавили ни одного доверенного лица.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-trusted-individuals/settings-trusted-individuals.component.html</context>
-          <context context-type="linenumber">139,141</context>
+          <context context-type="linenumber">188,190</context>
         </context-group>
       </trans-unit>
       <trans-unit id="account.accessType" datatype="html" resname="account.accessType">
@@ -2707,12 +2796,60 @@
           <context context-type="linenumber">11,13</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="delegateInvitation.responseAcceptedFor" datatype="html" resname="delegateInvitation.responseAcceptedFor">
+        <source>You are now an account delegate for</source>
+        <target>Вы представляете аккаунт для пользователя</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="delegateInvitation.responseDeclinedFrom" datatype="html" resname="delegateInvitation.responseDeclinedFrom">
+        <source>You have declined an account delegate invitation from</source>
+        <target>Вы отклонили приглашение стать представителем аккаунта от пользователя</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
+          <context context-type="linenumber">37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="delegateInvitation.responseExpired" datatype="html" resname="delegateInvitation.responseExpired">
+        <source>This delegate invitation has expired.</source>
+        <target>Приглашение стать представителем аккаунта больше не действует.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
+          <context context-type="linenumber">50</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="delegateInvitation.responseAlreadyHandled" datatype="html" resname="delegateInvitation.responseAlreadyHandled">
+        <source>This delegate invitation is no longer active.</source>
+        <target>Приглашение стать представителем аккаунта больше не активно.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
+          <context context-type="linenumber">55</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="delegateInvitation.responseWrongAccount" datatype="html" resname="delegateInvitation.responseWrongAccount">
+        <source>There is a problem with your account delegate invitation. Please check you are signed in to the invited account.</source>
+        <target>Возникла проблема с приглашением стать представителем аккаунта. Проверьте, вошли ли вы в аккаунт, которому отправлено приглашение.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
+          <context context-type="linenumber">60,61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="delegateInvitation.responseInvalidLink" datatype="html" resname="delegateInvitation.responseInvalidLink">
+        <source>There is a problem with your account delegate invitation. Please try the invitation link again.</source>
+        <target>Возникла проблема с приглашением стать представителем аккаунта. Попробуйте перейти по пригласительной ссылке еще раз.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
+          <context context-type="linenumber">72,73</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="account.youHavenBeenAddAsTrusted" datatype="html" resname="account.youHavenBeenAddAsTrusted">
         <source>You haven&apos;t been added as a trusted individual yet.</source>
         <target>Вы еще не были добавлены в качестве доверенного лица.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/account-trusted-parties/components/settings-users-that-thrust-you/settings-users-that-thrust-you.component.html</context>
-          <context context-type="linenumber">127,129</context>
+          <context context-type="linenumber">189,191</context>
         </context-group>
       </trans-unit>
       <trans-unit id="authorize.authorize" datatype="html" resname="authorize.authorize">
@@ -5089,12 +5226,28 @@
           <context context-type="linenumber">452</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="account.recoveryPhoneCountryNotEnabled.interstitial" datatype="html" resname="account.recoveryPhoneCountryNotEnabled.interstitial">
+        <source>We are currently unable to send SMS to the selected country. Please try a different phone number.</source>
+        <target>Сейчас мы не можем отправить SMS в выбранную страну. Укажите другой номер телефона.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/cdk/recovery-phone-form/recovery-phone-form.component.ts</context>
+          <context context-type="linenumber">465</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="account.recoveryPhoneCountryNotEnabled" datatype="html" resname="account.recoveryPhoneCountryNotEnabled">
+        <source>We are currently unable to send SMS to the selected country. Please try a different phone number.</source>
+        <target>Сейчас мы не можем отправить SMS в выбранную страну. Укажите другой номер телефона.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/cdk/recovery-phone-form/recovery-phone-form.component.ts</context>
+          <context context-type="linenumber">467</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="account.recoveryPhoneGenericError" datatype="html" resname="account.recoveryPhoneGenericError">
         <source>Something went wrong. Please try again.</source>
         <target>Что-то пошло не так. Повторите попытку.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/cdk/recovery-phone-form/recovery-phone-form.component.ts</context>
-          <context context-type="linenumber">464</context>
+          <context context-type="linenumber">471</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/cdk/two-factor-authentication-form/two-factor/two-factor-authentication-form.component.ts</context>
@@ -5714,7 +5867,7 @@
         <target>Проверьте и устраните проблему</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/cdk/side-bar/modals/modal-email/modal-email.component.ts</context>
-          <context context-type="linenumber">282</context>
+          <context context-type="linenumber">283</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/affiliation-stacks-groups/modals/modal-affiliations/modal-affiliations.component.ts</context>
@@ -5726,7 +5879,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-form/work-form/work-form.component.ts</context>
-          <context context-type="linenumber">603</context>
+          <context context-type="linenumber">651</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-bibtex-modal/work-bibtex-modal.component.ts</context>
@@ -12015,7 +12168,7 @@
         <target>Искать в книге записей ORCID</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/layout/search/search.component.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">25</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/locale/i18n.pseudo.component.html</context>
@@ -12027,15 +12180,15 @@
         <target>реестр</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/layout/search/search.component.ts</context>
-          <context context-type="linenumber">30</context>
+          <context context-type="linenumber">32</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/layout/search/search.component.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">39</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/layout/search/search.component.ts</context>
-          <context context-type="linenumber">83</context>
+          <context context-type="linenumber">85</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/locale/i18n.pseudo.component.html</context>
@@ -12047,7 +12200,7 @@
         <target>веб-сайт</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/layout/search/search.component.ts</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">35</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/locale/i18n.pseudo.component.html</context>
@@ -16003,7 +16156,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
-          <context context-type="linenumber">147,149</context>
+          <context context-type="linenumber">156,158</context>
         </context-group>
       </trans-unit>
       <trans-unit id="works.invalidISBN" datatype="html" resname="works.invalidISBN">
@@ -16046,12 +16199,20 @@
           <context context-type="linenumber">163</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="works.resolvingIdentifier" datatype="html" resname="works.resolvingIdentifier">
+        <source>Checking identifier…</source>
+        <target>Проверяем идентификатор…</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/record/components/work-external-identifiers-edit/work-external-identifiers-edit.component.html</context>
+          <context context-type="linenumber">172,174</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="works.identifierUrl" datatype="html" resname="works.identifierUrl">
         <source>Identifier URL</source>
         <target>URL идентификатора</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-external-identifiers-edit/work-external-identifiers-edit.component.html</context>
-          <context context-type="linenumber">180,181</context>
+          <context context-type="linenumber">194,195</context>
         </context-group>
       </trans-unit>
       <trans-unit id="works.urlIdentifierHint" datatype="html" resname="works.urlIdentifierHint">
@@ -16059,7 +16220,7 @@
         <target>URL-адрес, в который превращается идентификатор, например: https://doi.org/10.23640/07243.c.4232246</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-external-identifiers-edit/work-external-identifiers-edit.component.html</context>
-          <context context-type="linenumber">194,197</context>
+          <context context-type="linenumber">208,211</context>
         </context-group>
       </trans-unit>
       <trans-unit id="works.invalidUrl" datatype="html" resname="works.invalidUrl">
@@ -16067,7 +16228,7 @@
         <target>Неверный URL-адрес</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-external-identifiers-edit/work-external-identifiers-edit.component.html</context>
-          <context context-type="linenumber">201,203</context>
+          <context context-type="linenumber">215,217</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-external-identifiers-view-only/work-external-identifiers-view-only.component.html</context>
@@ -16083,7 +16244,7 @@
         <target>Отношениe</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-external-identifiers-edit/work-external-identifiers-edit.component.html</context>
-          <context context-type="linenumber">220</context>
+          <context context-type="linenumber">234</context>
         </context-group>
       </trans-unit>
       <trans-unit id="works.onlyIdentifierTypesFundedBy" datatype="html" resname="works.onlyIdentifierTypesFundedBy">
@@ -16091,7 +16252,7 @@
         <target>При использовании идентификаторов «funded-by» разрешены только типы «grant number», «doi», «RRID», «uri» и «proposal id».</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-external-identifiers-edit/work-external-identifiers-edit.component.html</context>
-          <context context-type="linenumber">255,257</context>
+          <context context-type="linenumber">269,271</context>
         </context-group>
       </trans-unit>
       <trans-unit id="works.atLestOneSelfIdRequired" datatype="html" resname="works.atLestOneSelfIdRequired">
@@ -16099,7 +16260,7 @@
         <target>Требуется по меньшей мере один идентификатор «самостоятельная» при использовании идентификаторов «версия»</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-external-identifiers-edit/work-external-identifiers-edit.component.html</context>
-          <context context-type="linenumber">264,266</context>
+          <context context-type="linenumber">278,280</context>
         </context-group>
       </trans-unit>
       <trans-unit id="shared.setRelationShipAriaLabel" datatype="html" resname="shared.setRelationShipAriaLabel">
@@ -17039,8 +17200,8 @@
         </context-group>
       </trans-unit>
       <trans-unit id="works.addFromDOI" datatype="html" resname="works.addFromDOI">
-        <source>Works - Add work from DOI</source>
-        <target>Работы - добавить работу из DOI</target>
+        <source>Works - Add work with a DOI</source>
+        <target>Работы - добавить работу с DOI</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
           <context context-type="linenumber">6,8</context>
@@ -17062,12 +17223,60 @@
           <context context-type="linenumber">79,81</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="works.youCanUseFullDOI" datatype="html" resname="works.youCanUseFullDOI">
-        <source>You can use the full DOI URL or just the identifier value.</source>
-        <target>Вы можете использовать полную ссылку на цифровой идентификатор объекта или просто значение идентификатора.</target>
+      <trans-unit id="works.retrieveDetailsFrom" datatype="html" resname="works.retrieveDetailsFrom">
+        <source>You can retrieve work details from:</source>
+        <target>Вы можете получить сведения о работе из:</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
-          <context context-type="linenumber">99,101</context>
+          <context context-type="linenumber">96,98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="works.fullDoiUrlExample" datatype="html" resname="works.fullDoiUrlExample">
+        <source>
+          A full DOI URL - https://doi.org/10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </source>
+        <target>
+          Полная ссылка DOI: https://doi.org/10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
+          <context context-type="linenumber">101,102</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="works.doiIdentifierExample" datatype="html" resname="works.doiIdentifierExample">
+        <source>
+          The DOI identifier value - 10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </source>
+        <target>
+          Значение идентификатора DOI: 10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
+          <context context-type="linenumber">104,105</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="works.publisherUrlExample" datatype="html" resname="works.publisherUrlExample">
+        <source>
+          A publisher URL - https://www.publisher.com/doi/10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </source>
+        <target>
+          Ссылка издателя: https://www.publisher.com/doi/10.1000/182 
+          <x id="START_TAG_STRONG" ctype="x-strong" equiv-text="&lt;strong&gt;"/>
+          <x id="CLOSE_TAG_STRONG" ctype="x-strong" equiv-text="&lt;/strong&gt;"/>
+        </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
+          <context context-type="linenumber">107,109</context>
         </context-group>
       </trans-unit>
       <trans-unit id="works.typeOrPastePubMed" datatype="html" resname="works.typeOrPastePubMed">
@@ -17075,15 +17284,15 @@
         <target>Введите или вставьте полный URL-адрес PubMed или только значение идентификатора</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
-          <context context-type="linenumber">105,107</context>
+          <context context-type="linenumber">115,117</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="works.doiIdentifier" datatype="html" resname="works.doiIdentifier">
-        <source>DOI identifier value or full URL</source>
-        <target>Значение идентификатора DOI или полный URL-адрес</target>
+      <trans-unit id="works.doiOrPublisherUrl" datatype="html" resname="works.doiOrPublisherUrl">
+        <source>DOI or publisher URL</source>
+        <target>Ссылка DOI или издателя</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
-          <context context-type="linenumber">117,119</context>
+          <context context-type="linenumber">126,128</context>
         </context-group>
       </trans-unit>
       <trans-unit id="works.pubMedIdentifier" datatype="html" resname="works.pubMedIdentifier">
@@ -17091,7 +17300,7 @@
         <target>Значение идентификатора PubMed или полный URL-адрес</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
-          <context context-type="linenumber">123,125</context>
+          <context context-type="linenumber">132,134</context>
         </context-group>
       </trans-unit>
       <trans-unit id="works.unableToImport" datatype="html" resname="works.unableToImport">
@@ -17099,7 +17308,7 @@
         <target>Невозможно импортировать с помощью этого идентификатора. Пожалуйста, добавьте работу, используя другой вариант.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
-          <context context-type="linenumber">150,153</context>
+          <context context-type="linenumber">159,162</context>
         </context-group>
       </trans-unit>
       <trans-unit id="works.retrieveWorkDOI" datatype="html" resname="works.retrieveWorkDOI">
@@ -17107,7 +17316,7 @@
         <target>Получить сведения о работе из DOI</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
-          <context context-type="linenumber">167,169</context>
+          <context context-type="linenumber">176,178</context>
         </context-group>
       </trans-unit>
       <trans-unit id="works.retrieveWorkPubMed" datatype="html" resname="works.retrieveWorkPubMed">
@@ -17115,7 +17324,7 @@
         <target>Получить информацию о работе из PubMed</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/record/components/work-stack-group/modals/work-external-id-modal/work-external-id-modal.component.html</context>
-          <context context-type="linenumber">173,175</context>
+          <context context-type="linenumber">182,184</context>
         </context-group>
       </trans-unit>
       <trans-unit id="works.linkWorks" datatype="html" resname="works.linkWorks">
@@ -17595,7 +17804,31 @@
         <target>Проверьте окно Recaptcha</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
-          <context context-type="linenumber">8</context>
+          <context context-type="linenumber">9</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.captchaRequired" datatype="html" resname="register.captchaRequired">
+        <source>Please complete the verification challenge</source>
+        <target>Завершите проверочное задание</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.captchaChallengeFailed" datatype="html" resname="register.captchaChallengeFailed">
+        <source>Verification failed. Please try again.</source>
+        <target>Не удалось пройти проверку. Повторите попытку.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
+          <context context-type="linenumber">47,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="register.retryVerification" datatype="html" resname="register.retryVerification">
+        <source>Retry verification</source>
+        <target>Повторить попытку</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/register/components/form-anti-robots/form-anti-robots.component.html</context>
+          <context context-type="linenumber">58,60</context>
         </context-group>
       </trans-unit>
       <trans-unit id="register.currentEmployment" datatype="html" resname="register.currentEmployment">
@@ -17899,7 +18132,7 @@
         <target>Укажите действительный адрес эл. почты, например ivanov@institution.edu</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-personal-additional-emails/form-personal-additional-emails.component.html</context>
-          <context context-type="linenumber">42,44</context>
+          <context context-type="linenumber">44,46</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-personal/form-personal.component.html</context>
@@ -18259,7 +18492,7 @@
         <target>Адреса эл. почты совпадают</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-personal/form-personal.component.ts</context>
-          <context context-type="linenumber">334</context>
+          <context context-type="linenumber">347</context>
         </context-group>
       </trans-unit>
       <trans-unit id="register.emailAreNotValid" datatype="html" resname="register.emailAreNotValid">
@@ -18267,7 +18500,7 @@
         <target>Адреса эл. почты не совпадают.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-personal/form-personal.component.ts</context>
-          <context context-type="linenumber">339</context>
+          <context context-type="linenumber">352</context>
         </context-group>
       </trans-unit>
       <trans-unit id="register.reactivating" datatype="html" resname="register.reactivating">
@@ -18275,11 +18508,11 @@
         <target>Учётная запись восстонавливается.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-personal/form-personal.component.ts</context>
-          <context context-type="linenumber">398</context>
+          <context context-type="linenumber">411</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sign-in/components/form-sign-in/form-sign-in.component.ts</context>
-          <context context-type="linenumber">990</context>
+          <context context-type="linenumber">1014</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/locale/i18n.pseudo.component.html</context>
@@ -18291,7 +18524,7 @@
         <target>Спасибо за реактивацию вашей учётной записи ORCID; просим завершить процесс следуя инструкции, указанной в письме, которое мы сейчас Вам отправляем. Если Вы не получили от нас сообщения, то пожалуйста</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-personal/form-personal.component.ts</context>
-          <context context-type="linenumber">400</context>
+          <context context-type="linenumber">413</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sign-in/components/errors/deactivated/deactivated.component.html</context>
@@ -18299,7 +18532,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sign-in/components/form-sign-in/form-sign-in.component.ts</context>
-          <context context-type="linenumber">992</context>
+          <context context-type="linenumber">1016</context>
         </context-group>
       </trans-unit>
       <trans-unit id="shared.contactSupport" datatype="html" resname="shared.contactSupport">
@@ -18307,15 +18540,15 @@
         <target>обратитесь в службу поддержки.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/form-personal/form-personal.component.ts</context>
-          <context context-type="linenumber">401</context>
+          <context context-type="linenumber">414</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sign-in/components/form-sign-in/form-sign-in.component.ts</context>
-          <context context-type="linenumber">993</context>
+          <context context-type="linenumber">1017</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sign-in/components/form-sign-in/form-sign-in.component.ts</context>
-          <context context-type="linenumber">1014</context>
+          <context context-type="linenumber">1038</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/locale/i18n.pseudo.component.html</context>
@@ -18619,7 +18852,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/step-d/step-d.component.html</context>
-          <context context-type="linenumber">75</context>
+          <context context-type="linenumber">79</context>
         </context-group>
       </trans-unit>
       <trans-unit id="register.step3.3" datatype="html" resname="register.step3.3">
@@ -18651,7 +18884,7 @@
         <target>Завершить регистрацию</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/step-d/step-d.component.html</context>
-          <context context-type="linenumber">57,59</context>
+          <context context-type="linenumber">61,63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="register.reactivateMyOrcidAccount" datatype="html" resname="register.reactivateMyOrcidAccount">
@@ -18659,7 +18892,7 @@
         <target>Восстановить аккаунт ORCID</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/register/components/step-d/step-d.component.html</context>
-          <context context-type="linenumber">63,65</context>
+          <context context-type="linenumber">67,69</context>
         </context-group>
       </trans-unit>
       <trans-unit id="register.personalData" datatype="html" resname="register.personalData">
@@ -18952,6 +19185,18 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/search/pages/search/search.component.html</context>
           <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="search.paginator" datatype="html" resname="search.paginator">
+        <source>paginator</source>
+        <target>пагинатор</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/search/pages/search/search.component.ts</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/locale/i18n.pseudo.component.html</context>
+          <context context-type="linenumber">221</context>
         </context-group>
       </trans-unit>
       <trans-unit id="search.bottomPaginator" datatype="html" resname="search.bottomPaginator">
@@ -20247,7 +20492,7 @@
         <target>Электронная почта или 16-значный идентификационный номер ORCID</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sign-in/components/form-sign-in/form-sign-in.component.ts</context>
-          <context context-type="linenumber">169</context>
+          <context context-type="linenumber">170</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngOrcid.signin.claiming" datatype="html" resname="ngOrcid.signin.claiming">
@@ -20255,7 +20500,7 @@
         <target>Подтверждаем аккаунт…</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sign-in/components/form-sign-in/form-sign-in.component.ts</context>
-          <context context-type="linenumber">1011</context>
+          <context context-type="linenumber">1035</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngOrcid.signin.verify.claimSent" datatype="html" resname="ngOrcid.signin.verify.claimSent">
@@ -20263,7 +20508,7 @@
         <target>Благодарим за подтверждение профиля ORCID. Чтобы завершить регистрацию, следуйте инструкции в отправленном нами письме. Если вы его не получили,</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/sign-in/components/form-sign-in/form-sign-in.component.ts</context>
-          <context context-type="linenumber">1013</context>
+          <context context-type="linenumber">1037</context>
         </context-group>
       </trans-unit>
       <trans-unit id="ngOrcid.signin.currentlySign" datatype="html" resname="ngOrcid.signin.currentlySign">
@@ -20677,7 +20922,7 @@
         <target>информация о двухфакторной аутентификации</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/two-factor/pages/two-factor/two-factor.component.ts</context>
-          <context context-type="linenumber">21</context>
+          <context context-type="linenumber">23</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/locale/i18n.pseudo.component.html</context>
