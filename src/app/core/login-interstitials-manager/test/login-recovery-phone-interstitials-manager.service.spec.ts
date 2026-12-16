@@ -96,10 +96,12 @@ describe('LoginRecoveryPhoneInterstitialManagerService', () => {
       ['checkState']
     )
 
-    // Everything qualifying by default; each test breaks exactly one gate
+    // Everything qualifying by default; each test breaks exactly one gate.
+    // Neither earlier interstitial has been seen: that is the state of most
+    // 2FA users, and it must not hold this one back (PD-15166).
     interstitialsSeen = {
-      DOMAIN_INTERSTITIAL: true,
-      AFFILIATION_INTERSTITIAL: true,
+      DOMAIN_INTERSTITIAL: false,
+      AFFILIATION_INTERSTITIAL: false,
     }
     mockInterstitialsService.getInterstitialsViewed.and.callFake(
       (name: InterstitialType) => of(!!interstitialsSeen[name])
@@ -208,36 +210,114 @@ describe('LoginRecoveryPhoneInterstitialManagerService', () => {
         })
     })
 
-    it('should return false, without asking the backend anything, when the record has no email domain', (done) => {
-      service
-        .userIsElegibleForInterstitial(userRecord(ownerUserInfo, []))
-        .subscribe((ok) => {
-          expect(ok).toBeFalse()
-          // The cheap gate short circuits before any request is made
-          expect(
-            mockInterstitialsService.getInterstitialsViewed
-          ).not.toHaveBeenCalled()
-          expect(mockTogglzService.getStateOf).not.toHaveBeenCalled()
-          expect(mockTwoFactorService.checkState).not.toHaveBeenCalled()
-          done()
-        })
-    })
-
-    it('should return false when the public domains interstitial has not been seen', (done) => {
+    // PD-15166: the domains and affiliation interstitials reach narrow
+    // audiences, so waiting for them to have been seen kept most 2FA users
+    // from ever getting this one. The chain order is what lets an applicable
+    // one go first; this rule does not look at them at all.
+    it('should return true when the public domains interstitial has not been seen', (done) => {
       interstitialsSeen['DOMAIN_INTERSTITIAL'] = false
+      interstitialsSeen['AFFILIATION_INTERSTITIAL'] = true
 
       service.userIsElegibleForInterstitial(userRecord()).subscribe((ok) => {
-        expect(ok).toBeFalse()
+        expect(ok).toBeTrue()
+        expect(
+          mockInterstitialsService.getInterstitialsViewed
+        ).not.toHaveBeenCalledWith('DOMAIN_INTERSTITIAL')
         done()
       })
     })
 
-    it('should return false when the affiliation interstitial has not been seen', (done) => {
+    it('should return true when the affiliation interstitial has not been seen', (done) => {
+      interstitialsSeen['DOMAIN_INTERSTITIAL'] = true
       interstitialsSeen['AFFILIATION_INTERSTITIAL'] = false
 
       service.userIsElegibleForInterstitial(userRecord()).subscribe((ok) => {
-        expect(ok).toBeFalse()
+        expect(ok).toBeTrue()
+        expect(
+          mockInterstitialsService.getInterstitialsViewed
+        ).not.toHaveBeenCalledWith('AFFILIATION_INTERSTITIAL')
         done()
+      })
+    })
+
+    it('should not consult the already-seen store of any other interstitial', (done) => {
+      service.userIsElegibleForInterstitial(userRecord()).subscribe((ok) => {
+        expect(ok).toBeTrue()
+        expect(
+          mockInterstitialsService.getInterstitialsViewed
+        ).not.toHaveBeenCalled()
+        done()
+      })
+    })
+
+    describe('for a record with no email domain that has seen neither earlier interstitial', () => {
+      // The typical 2FA user: a personal address, so neither the domains nor
+      // the affiliation interstitial applies and neither has ever been shown
+      const noDomainRecord = () => userRecord(ownerUserInfo, [])
+
+      it('should return true', (done) => {
+        service
+          .userIsElegibleForInterstitial(noDomainRecord())
+          .subscribe((ok) => {
+            expect(ok).toBeTrue()
+            done()
+          })
+      })
+
+      it('should return true when the record has no emails endpoint data at all', (done) => {
+        service
+          .userIsElegibleForInterstitial({
+            userInfo: ownerUserInfo,
+          } as UserRecord)
+          .subscribe((ok) => {
+            expect(ok).toBeTrue()
+            done()
+          })
+      })
+
+      it('should return false when 2FA is not active on the account', (done) => {
+        mockTwoFactorService.checkState.and.returnValue(
+          of({ enabled: false } as Status)
+        )
+
+        service
+          .userIsElegibleForInterstitial(noDomainRecord())
+          .subscribe((ok) => {
+            expect(ok).toBeFalse()
+            done()
+          })
+      })
+
+      it('should return false when a recovery number is already stored', (done) => {
+        mockTwoFactorService.checkState.and.returnValue(
+          of({
+            enabled: true,
+            maskedRecoveryPhoneNumber: '***********6789',
+          } as Status)
+        )
+
+        service
+          .userIsElegibleForInterstitial(noDomainRecord())
+          .subscribe((ok) => {
+            expect(ok).toBeFalse()
+            done()
+          })
+      })
+
+      it('should return false when the recovery phone feature is off', (done) => {
+        mockTogglzService.getStateOf.and.callFake((flag: TogglzFlag) =>
+          of(flag !== TogglzFlag.TWO_FACTOR_RECOVERY_PHONE)
+        )
+
+        service
+          .userIsElegibleForInterstitial(noDomainRecord())
+          .subscribe((ok) => {
+            expect(mockTogglzService.getStateOf).toHaveBeenCalledWith(
+              TogglzFlag.TWO_FACTOR_RECOVERY_PHONE
+            )
+            expect(ok).toBeFalse()
+            done()
+          })
       })
     })
 
@@ -296,8 +376,8 @@ describe('LoginRecoveryPhoneInterstitialManagerService', () => {
       })
     })
 
-    it('should fail closed when the already-seen lookup fails', (done) => {
-      mockInterstitialsService.getInterstitialsViewed.and.returnValue(
+    it('should fail closed when the feature flag lookup fails', (done) => {
+      mockTogglzService.getStateOf.and.returnValue(
         throwError(() => new Error('403 Forbidden'))
       )
 

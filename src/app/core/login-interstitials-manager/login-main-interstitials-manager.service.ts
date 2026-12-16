@@ -53,11 +53,12 @@ export class LoginMainInterstitialsManagerService {
       LoginBackupEmailInterstitialManagerService,
       LoginDomainInterstitialManagerService,
       LoginAffiliationInterstitialManagerService,
-      // Last on purpose (R6.1). It is the most specific rule of the four — it
-      // only applies to a record that has already been through the domains and
-      // affiliation interstitials — so promoting it would take a slot from a
-      // less demanding one. It would also break the five end-to-end specs that
-      // dismiss the backup email interstitial by name on sign in.
+      // Last on purpose (R6.1). It does not wait for the domains or
+      // affiliation interstitials (PD-15166), so its position is what lets an
+      // unseen one that applies go first: that one wins this sign in and the
+      // recovery phone follows on the next. Promoting it would also break the
+      // five end-to-end specs that dismiss the backup email interstitial by
+      // name on sign in.
       LoginRecoveryPhoneInterstitialManagerService,
     ]
   }
