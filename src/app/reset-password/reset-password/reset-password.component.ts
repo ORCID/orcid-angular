@@ -52,6 +52,9 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
   $destroy = new Subject<void>()
   token: string
   expiredPasswordResetToken: boolean
+  canResendPasswordResetToken = false
+  resendConfirmation = false
+  resendError = false
   invalidPasswordResetToken: boolean
   alreadyUsedPasswordResetToken: boolean
   isMobile: boolean
@@ -100,6 +103,7 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
         )
       ) {
         this.expiredPasswordResetToken = true
+        this.canResendPasswordResetToken = !!data.tokenVerification.canResend
       }
       if (
         data.tokenVerification.errors.find(
@@ -155,6 +159,12 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
           next: (response: any) => {
             if (response.successRedirectLocation || response.success) {
               this.successRedirect(response.successRedirectLocation)
+            } else if (this.isExpiredPasswordReset(response)) {
+              this.outlet.detach()
+              this.showAuthChallenge = false
+              this.showForm = true
+              this.expiredPasswordResetToken = true
+              this.canResendPasswordResetToken = !!response.canResend
             } else if (this.isPasswordPreviouslyUsed(response)) {
               // The code was right, but the new password is the current one,
               // which the registry only checks once 2FA has passed (PD-5692).
@@ -226,6 +236,7 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
                 )
               ) {
                 this.expiredPasswordResetToken = true
+                this.canResendPasswordResetToken = !!value.canResend
               }
               if (
                 value.errors?.find(
@@ -254,6 +265,39 @@ export class ResetPasswordComponent implements OnInit, OnDestroy {
       this.passwordForm.form.markAllAsTouched()
       this._snackBar.showValidationError()
     }
+  }
+
+  private isExpiredPasswordReset(value: any): boolean {
+    return !!value?.errors?.find(
+      (error: string) => error === 'expiredPasswordResetToken'
+    )
+  }
+
+  resendPasswordResetLink(): void {
+    if (!this.canResendPasswordResetToken || this.loading || !this.token) {
+      return
+    }
+    this.loading = true
+    this.resendError = false
+    this._accountRecoveryService
+      .resendPasswordResetEmail(this.token)
+      .subscribe({
+        next: (response) => {
+          this.loading = false
+          if (response.status === 'sent') {
+            this.resendConfirmation = true
+            this.canResendPasswordResetToken = false
+          } else {
+            this.resendError = true
+            this.canResendPasswordResetToken = false
+          }
+        },
+        error: () => {
+          this.loading = false
+          this.resendError = true
+          this.canResendPasswordResetToken = false
+        },
+      })
   }
 
   /**
