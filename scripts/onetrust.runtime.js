@@ -205,16 +205,13 @@
     return published.ready
   }
 
-  /** False inside an iframe, where no consent manager or request starts. */
-  consent.isTopWindow = function (win) {
-    try {
-      return win.self === win.top
-    } catch (e) {
-      return false
-    }
-  }
-
-  if (consent.isTopWindow(window)) {
+  // Nothing loads inside an iframe, such as the trust-markers summary widget
+  // embedded on another site (PD-9698). Keep this exact expression: Cypress,
+  // which runs the app in an iframe of its own, rewrites `window.self ===
+  // window.top` so the app still loads its consent manager there. Moved into
+  // a function taking the window, the check is no longer rewritten and no
+  // consent manager loads in any Cypress run.
+  if (window.self === window.top) {
     consent.start(window)
   }
 })((window.orcidConsent = window.orcidConsent || {}))

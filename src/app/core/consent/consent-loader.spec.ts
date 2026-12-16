@@ -653,26 +653,6 @@ describe('consent loader (scripts/onetrust.runtime.js)', () => {
   })
 
   describe('inside an iframe (PD-9698)', () => {
-    it('starts only in a top-level window', () => {
-      const top: any = {}
-      top.self = top
-      top.top = top
-
-      expect(consent.isTopWindow(top)).toBeTrue()
-      expect(consent.isTopWindow({ self: {}, top })).toBeFalse()
-    })
-
-    it('does not start when the parent cannot be read', () => {
-      const guarded = {
-        self: {},
-        get top(): any {
-          throw new DOMException('Blocked a frame', 'SecurityError')
-        },
-      }
-
-      expect(consent.isTopWindow(guarded)).toBeFalse()
-    })
-
     it('has not loaded a consent manager into the test page itself', () => {
       const consentScripts = Array.from(
         document.querySelectorAll('script[src]')
