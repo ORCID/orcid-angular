@@ -10,8 +10,13 @@ export interface ResetPasswordEmailForm extends AuthChallenge {
   twoFactorRecoveryCode?: string
   orcid?: string
   errors?: any[]
+  canResend?: boolean
 }
 export interface ResetPasswordEmailFormValidate {
   token: string
   errors?: any[]
+}
+
+export interface ResetPasswordEmailResendResponse {
+  status: 'sent' | 'unavailable' | 'error'
 }

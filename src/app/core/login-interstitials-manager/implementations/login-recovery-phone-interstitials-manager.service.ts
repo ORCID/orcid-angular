@@ -55,10 +55,16 @@ export class LoginRecoveryPhoneInterstitialManagerService extends LoginBaseInter
   }
 
   /**
-   * R6.1 in full, on either flow (F2.1): show this only to the account owner,
-   * once the two interstitials that come before it in the chain have been
-   * seen, when the feature is on, 2FA is active and no recovery number is
-   * stored yet.
+   * On either flow (F2.1): show this to the account owner when the feature is
+   * on, 2FA is active and no recovery number is stored yet. Nothing else about
+   * the record matters (PD-15166).
+   *
+   * It does not wait for the public domains or affiliation interstitials.
+   * Those reach narrow audiences, so requiring them to have been seen first
+   * kept most 2FA users from ever getting this one. The chain order still
+   * puts it last: a record that qualifies for one of those, and has not seen
+   * it, gets that one on this sign in and this one on the next, because only
+   * one interstitial is shown per session.
    *
    * Every failure — an HTTP error, a missing record, a rejected lookup —
    * answers `false`. Eligibility is the only gate early enough to stop an
@@ -75,19 +81,7 @@ export class LoginRecoveryPhoneInterstitialManagerService extends LoginBaseInter
       return of(false)
     }
 
-    // Cheap gates first: none of the requests below are worth making for a
-    // record that is already disqualified by what is in hand
-    if (!userRecord?.emails?.emailDomains?.length) {
-      return of(false)
-    }
-
     return forkJoin({
-      domainsInterstitialSeen: this.interstitialsService
-        .getInterstitialsViewed('DOMAIN_INTERSTITIAL')
-        .pipe(take(1)),
-      affiliationInterstitialSeen: this.interstitialsService
-        .getInterstitialsViewed('AFFILIATION_INTERSTITIAL')
-        .pipe(take(1)),
       // The feature as a whole, separate from this interstitial's own flag
       // (R7.4), so the interstitial can be turned on and off on its own
       recoveryPhoneFeatureEnabled: this.togglzService
@@ -98,14 +92,7 @@ export class LoginRecoveryPhoneInterstitialManagerService extends LoginBaseInter
         .pipe(take(1)),
     }).pipe(
       map(
-        ({
-          domainsInterstitialSeen,
-          affiliationInterstitialSeen,
-          recoveryPhoneFeatureEnabled,
-          twoFactorStatus,
-        }) =>
-          domainsInterstitialSeen &&
-          affiliationInterstitialSeen &&
+        ({ recoveryPhoneFeatureEnabled, twoFactorStatus }) =>
           recoveryPhoneFeatureEnabled &&
           twoFactorStatus?.enabled === true &&
           !twoFactorStatus?.maskedRecoveryPhoneNumber
