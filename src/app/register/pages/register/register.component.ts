@@ -253,6 +253,15 @@ export class RegisterComponent implements OnInit, AfterViewInit {
         .subscribe({
           next: (response) => {
             this.loading = false
+            if (response.errors?.length) {
+              this.validationErrors = response.errors
+              this.stepD?.antiRobots?.resetCaptcha()
+              this._registerObservabilityService.reportRegisterErrorEvent(
+                'register-confirmation',
+                { response }
+              )
+              return
+            }
             if (response.url && !this.isOauthAuthorizationTogglzEnable) {
               this._registerObservabilityService.reportRegisterEvent(
                 'register-confirmation',

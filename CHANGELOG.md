@@ -1,3 +1,87 @@
+## v3.27.3 - 2026-12-16
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.27.2...v3.27.3)
+
+## v3.27.2 - 2026-12-16
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.27.1...v3.27.2)
+
+## v3.27.1 - 2026-12-16
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.27.0...v3.27.1)
+
+## v3.27.0 - 2026-12-16
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.20...v3.27.0)
+
+## v3.26.20 - 2026-12-15
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.19...v3.26.20)
+
+## v3.26.19 - 2026-12-15
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.18...v3.26.19)
+
+## v3.26.18 - 2026-12-10
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.17...v3.26.18)
+
+## v3.26.17 - 2026-12-10
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.16...v3.26.17)
+
+## v3.26.16 - 2026-12-10
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.15...v3.26.16)
+
+## v3.26.15 - 2026-12-03
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.14...v3.26.15)
+
+## v3.26.14 - 2026-12-03
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.13...v3.26.14)
+
+## v3.26.13 - 2026-12-03
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.12...v3.26.13)
+
+## v3.26.12 - 2026-12-02
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.11...v3.26.12)
+
+## v3.26.11 - 2026-11-26
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.10...v3.26.11)
+
+## v3.26.10 - 2026-11-26
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.9...v3.26.10)
+
+## v3.26.9 - 2026-11-23
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.8...v3.26.9)
+
+## v3.26.8 - 2026-11-23
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.7...v3.26.8)
+
+## v3.26.7 - 2026-11-23
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.6...v3.26.7)
+
+## v3.26.6 - 2026-11-23
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.5...v3.26.6)
+
+## v3.26.5 - 2026-11-20
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.4...v3.26.5)
+
+## v3.26.4 - 2026-11-20
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.3...v3.26.4)
+
 ## v3.26.3 - 2026-11-20
 
 [Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.26.2...v3.26.3)

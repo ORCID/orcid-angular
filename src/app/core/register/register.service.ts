@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http'
 import { Injectable } from '@angular/core'
 import { UntypedFormGroup } from '@angular/forms'
-import { Observable, throwError } from 'rxjs'
+import { Observable, of, throwError } from 'rxjs'
 import { catchError, first, map, switchMap, tap } from 'rxjs/operators'
 import { PlatformInfo, PlatformInfoService } from 'src/app/cdk/platform-info'
 import { LegacyOauthRequestInfoForm as RequestInfoForm } from 'src/app/types/request-info-form.endpoint'
@@ -137,6 +137,9 @@ export class RegisterService extends _RegisterServiceMixingBase {
               this._errorHandler.handleError(error, ERROR_REPORT.REGISTER)
             ),
             switchMap((value) => {
+              if (value.errors?.length) {
+                return of(value)
+              }
               return this._userService.refreshUserSession(true, true).pipe(
                 first(),
                 map((userStatus) => {

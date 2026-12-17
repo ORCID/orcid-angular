@@ -6,6 +6,7 @@ import { catchError } from 'rxjs/operators'
 import { ERROR_REPORT } from 'src/app/errors'
 import {
   ResetPasswordEmailForm,
+  ResetPasswordEmailResendResponse,
   ResetPasswordEmailFormValidate,
 } from 'src/app/types/reset-password.endpoint'
 
@@ -78,6 +79,19 @@ export class PasswordRecoveryService {
       .post<ResetPasswordEmailForm>(
         runtimeEnvironment.API_WEB + `reset-password-email-validate-token.json`,
         encodedData,
+        {
+          headers: this.headers,
+          withCredentials: true,
+        }
+      )
+      .pipe(catchError((error) => this._errorHandler.handleError(error)))
+  }
+
+  resendPasswordResetEmail(token: string) {
+    return this._http
+      .post<ResetPasswordEmailResendResponse>(
+        runtimeEnvironment.API_WEB + `reset-password-email-resend.json`,
+        { token },
         {
           headers: this.headers,
           withCredentials: true,

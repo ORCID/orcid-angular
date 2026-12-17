@@ -1,31 +1,24 @@
-import { LiveAnnouncer } from '@angular/cdk/a11y'
-import { Component, OnDestroy, OnInit } from '@angular/core'
-import { MatDialog } from '@angular/material/dialog'
-import { MatPaginatorIntl, PageEvent } from '@angular/material/paginator'
-import { Observable, of, Subject } from 'rxjs'
 import {
-  map,
-  mergeMap,
-  startWith,
-  switchMap,
-  take,
-  takeUntil,
-  tap,
-} from 'rxjs/operators'
+  Component,
+  EventEmitter,
+  OnDestroy,
+  OnInit,
+  Output,
+} from '@angular/core'
+import { Subject } from 'rxjs'
+import { takeUntil } from 'rxjs/operators'
 import { PlatformInfoService } from 'src/app/cdk/platform-info'
 import {
-  EMAIL_REGEXP_GENERIC,
+  EMAIL_REGEXP,
   ORCID_REGEXP_CASE_INSENSITIVE,
+  ORCID_URI_REGEXP,
 } from 'src/app/constants'
+import {
+  AccountTrustedIndividualsService,
+  DelegateInvitationSearchRequest,
+  DelegateInvitationSearchResult,
+} from 'src/app/core/account-trusted-individuals/account-trusted-individuals.service'
 import { UserService } from 'src/app/core'
-import { AccountTrustedIndividualsService } from 'src/app/core/account-trusted-individuals/account-trusted-individuals.service'
-import { AnnouncerService } from 'src/app/core/announcer/announcer.service'
-import { SearchService } from 'src/app/core/search/search.service'
-import { ExpandedSearchResultsContent, SearchResults } from 'src/app/types'
-import { AccountTrustedIndividual } from 'src/app/types/account-trusted-individuals'
-import { UserSession } from 'src/app/types/session.local'
-import { DialogAddTrustedIndividualsYourOwnEmailComponent } from '../dialog-add-trusted-individuals-your-own-email/dialog-add-trusted-individuals-your-own-email.component'
-import { DialogAddTrustedIndividualsComponent } from '../dialog-add-trusted-individuals/dialog-add-trusted-individuals.component'
 
 @Component({
   selector: 'app-settings-trusted-individuals-search',
@@ -39,235 +32,219 @@ import { DialogAddTrustedIndividualsComponent } from '../dialog-add-trusted-indi
 export class SettingsTrustedIndividualsSearchComponent
   implements OnInit, OnDestroy
 {
-  $destroy = new Subject<void>()
-  searchDone = false
-  displayedColumns = ['trustedIndividuals', 'orcid', 'actions']
+  @Output() invitationSent = new EventEmitter<void>()
+  private destroy = new Subject<void>()
   isMobile: boolean
-  searchValue: string
-  $search: Observable<SearchResults>
-  pageIndex: number
-  pageSize: number
-  ariaLabelPaginator = $localize`:@@search.paginator:paginator`
-  loading: boolean
-  baseUrl = runtimeEnvironment.BASE_URL
-  userSession: UserSession
-  searchPlaceHolder = $localize`:@@account.searchIndividualsPlaceHolder:ORCID iD, email address, or names`
-  trustedIndividuals: AccountTrustedIndividual[]
-  searchResultsByName: boolean
-  alreadyAddedLabel = $localize`:@@account.alreadyAdded:You already added this user`
-  trustedPartiesUrl = '/trusted-parties'
-  paginatorLabel: any
-  trustedIndividualsLabel = $localize`:@@account.trustedIndividuals:Trusted individuals`
+  searchValue = ''
+  loading = false
+  canInvite = false
+  error = ''
+  errorValue = ''
+  searchError = false
+  success = false
+  sentTo = ''
+  sentLookupType: 'ORCID' | 'EMAIL' | null = null
+  sentName = ''
+  sentOrcid = ''
+  result: DelegateInvitationSearchResult | null = null
+  request: DelegateInvitationSearchRequest | null = null
 
   constructor(
-    private _search: SearchService,
-    private dialog: MatDialog,
-    private _platform: PlatformInfoService,
     private account: AccountTrustedIndividualsService,
-    private _user: UserService,
-    private _announcer: AnnouncerService,
-    private _matPaginatorIntl: MatPaginatorIntl
+    private platform: PlatformInfoService,
+    private user: UserService
   ) {}
 
-  search(value: string) {
-    this.loading = true
-    value = value.trim().toLowerCase()
-    const orcidIdMatch = this.extractOrcidId(value)
-    const emailMatch = EMAIL_REGEXP_GENERIC.exec(value)?.[0]
-    this.searchResultsByName = !orcidIdMatch && !emailMatch
-
-    if (emailMatch) {
-      this.$search = this.account.searchByEmail(emailMatch).pipe(
-        map((response) => {
-          if (response.isSelf) {
-            this.announceThisIsYourOwnRecord()
-          } else if (response.found && !response.isAlreadyAdded) {
-            this.addByEmail(emailMatch)
-            return null
-          } else {
-            return { 'expanded-result': [], 'num-found': 0 }
-          }
-        }),
-        tap(() => {
-          this.loading = false
-        })
-      )
-    } else if (orcidIdMatch) {
-      this.$search = this.account
-        .searchByOrcid(orcidIdMatch.toUpperCase())
-        .pipe(
-          map((response) => {
-            if (response.isSelf) {
-              this.announceThisIsYourOwnRecord()
-            } else if (response.found && !response.isAlreadyAdded) {
-              this.addByOrcid(orcidIdMatch.toUpperCase())
-              return null
-            } else {
-              return { 'expanded-result': [], 'num-found': 0 }
-            }
-          }),
-          tap(() => {
-            this.loading = false
-          })
-        )
-    } else {
-      this.$search = this.account.updateTrustedIndividualsSuccess.pipe(
-        startWith({}),
-        switchMap(() => this.account.get()),
-        switchMap((currentTrustedIndividuals) => {
-          return this._search
-            .search({
-              searchQuery: value,
-              pageIndex: this.pageIndex || 0,
-              pageSize: this.pageSize || 10,
-            })
-            .pipe(
-              map((searchResults) => {
-                return {
-                  currentTrustedIndividuals,
-                  searchResults,
-                }
-              })
-            )
-        }),
-
-        map((search) => {
-          if (search.searchResults['expanded-result']) {
-            search.searchResults['expanded-result'] = search.searchResults[
-              'expanded-result'
-            ].map((searchResult) => {
-              return {
-                ...searchResult,
-                alreadyOnRecord: this.resultIsMyOnRecordOrIsAlreadyAdded(
-                  searchResult,
-                  search.currentTrustedIndividuals
-                ),
-              }
-            })
-          }
-          return search.searchResults
-        }),
-        tap((search) => {
-          this.loading = false
-        })
-      )
-    }
-  }
-
-  private resultIsMyOnRecordOrIsAlreadyAdded(
-    searchResult: ExpandedSearchResultsContent,
-    existingTrusteds: AccountTrustedIndividual[]
-  ): boolean {
-    return !!(
-      searchResult['orcid-id'] ===
-        this.userSession.userInfo.EFFECTIVE_USER_ORCID ||
-      existingTrusteds.filter(
-        (existingTrusted) =>
-          existingTrusted.receiverOrcid.path.toLowerCase() ===
-          searchResult['orcid-id'].toLowerCase()
-      ).length
-    )
-  }
-
-  private extractOrcidId(input: string): string {
-    const regexResult = ORCID_REGEXP_CASE_INSENSITIVE.exec(input)
-    if (regexResult) {
-      return regexResult[0]
-    }
-    return null
-  }
-
-  add(value: ExpandedSearchResultsContent) {
-    if (!value.alreadyOnRecord) {
-      this.dialog
-        .open(DialogAddTrustedIndividualsComponent, {
-          data: value,
-          width: '634px',
-        })
-        .afterClosed()
-        .pipe(
-          switchMap((value) => {
-            if (value) {
-              this.loading = true
-              return this.account.add(value)
-            }
-            return of(undefined)
-          })
-        )
-        .subscribe()
-    }
-  }
-
-  addByEmail(value: string) {
-    this.dialog
-      .open(DialogAddTrustedIndividualsComponent, {
-        data: value,
-        width: '634px',
-      })
-      .afterClosed()
-      .pipe(
-        switchMap((value) => {
-          if (value) {
-            return this.account.addByEmail(value)
-          }
-          return of(undefined)
-        })
-      )
-      .subscribe()
-  }
-
-  addByOrcid(value: string) {
-    this.dialog
-      .open(DialogAddTrustedIndividualsComponent, {
-        data: value,
-        width: '634px',
-      })
-      .afterClosed()
-      .pipe(
-        switchMap((value) => {
-          if (value) {
-            return this.account.addByOrcid(value)
-          }
-          return of(undefined)
-        })
-      )
-      .subscribe()
-  }
-
-  announceThisIsYourOwnRecord() {
-    this.dialog.open(DialogAddTrustedIndividualsYourOwnEmailComponent, {
-      width: '634px',
-    })
-  }
-
-  changePage(event: PageEvent) {
-    this.pageIndex = event.pageIndex
-    this.pageSize = event.pageSize
-    this.paginatorLabel = this._matPaginatorIntl.getRangeLabel(
-      event.pageIndex,
-      event.pageSize,
-      event.length
-    )
-    this._announcer.liveAnnouncePagination(event, this.trustedIndividualsLabel)
-    this.search(this.searchValue)
-  }
   ngOnInit(): void {
-    this._platform
+    this.platform
       .get()
-      .pipe(takeUntil(this.$destroy))
+      .pipe(takeUntil(this.destroy))
       .subscribe((platform) => {
         this.isMobile = platform.columns4 || platform.columns8
       })
-    this._user
+    this.user
       .getUserSession()
-      .pipe(take(1))
-      .subscribe((userSession) => {
-        this.userSession = userSession
+      .pipe(takeUntil(this.destroy))
+      .subscribe((session) => {
+        this.canInvite =
+          !!session.userInfo && session.userInfo.LOCKED !== 'true'
       })
   }
 
+  inputChanged(): void {
+    this.result = null
+    this.request = null
+    this.error = ''
+    this.errorValue = ''
+    this.searchError = false
+    this.success = false
+    this.sentLookupType = null
+    this.sentName = ''
+    this.sentOrcid = ''
+  }
+
+  search(value: string): void {
+    if (this.loading) return
+    this.inputChanged()
+    this.searchError = true
+    const input = (value || '').trim()
+    let request: DelegateInvitationSearchRequest
+    if (input.includes('@')) {
+      if (!EMAIL_REGEXP.test(input)) {
+        this.error = $localize`:@@account.invitationInvalidEmail:Please enter a valid email address`
+        return
+      }
+      request = { lookupType: 'EMAIL', value: input }
+    } else {
+      const orcid = this.normalizeOrcid(input)
+      if (!this.validOrcid(orcid)) {
+        this.error = $localize`:@@account.invitationInvalidOrcid:Please enter a valid ORCID iD`
+        return
+      }
+      request = { lookupType: 'ORCID', value: orcid }
+    }
+    this.loading = true
+    this.account
+      .searchInvitation(request)
+      .pipe(takeUntil(this.destroy))
+      .subscribe({
+        next: (result) => {
+          this.loading = false
+          if (result.status === 'FOUND') {
+            this.request = request
+            this.result = result
+          } else {
+            this.searchError = result.status !== 'NOT_FOUND'
+            this.error =
+              result.status === 'INVALID'
+                ? this.invalidMessage(request.lookupType)
+                : this.statusMessage(result.status)
+          }
+        },
+        error: () => {
+          this.loading = false
+          this.error = this.statusMessage('ERROR')
+        },
+      })
+  }
+
+  send(): void {
+    if (!this.request || this.loading || !this.canInvite) return
+    const sentRequest = this.request
+    const sentResult = this.result
+    this.loading = true
+    this.error = ''
+    this.errorValue = ''
+    this.searchError = false
+    this.account
+      .sendInvitation(sentRequest)
+      .pipe(takeUntil(this.destroy))
+      .subscribe({
+        next: (response) => {
+          this.loading = false
+          if (response.status === 'SENT') {
+            this.sentTo = sentRequest.value
+            this.sentLookupType = sentRequest.lookupType
+            this.sentName = sentResult?.publicName || ''
+            this.sentOrcid = sentResult?.orcid || sentRequest.value
+            this.result = null
+            this.request = null
+            this.success = true
+            this.invitationSent.emit()
+          } else {
+            this.errorValue = this.valueFor(response.status, this.request.value)
+            this.result = null
+            this.request = null
+            this.error =
+              response.status === 'ACTIVE_INVITATION'
+                ? $localize`:@@account.invitationSendPending:An invitation is already pending for`
+                : response.status === 'ALREADY_DELEGATE'
+                ? $localize`:@@account.invitationSendAlreadyDelegate:An account delegate already exists for`
+                : this.statusMessage(response.status)
+          }
+        },
+        error: () => {
+          this.loading = false
+          this.error = this.statusMessage('ERROR')
+        },
+      })
+  }
+
+  private normalizeOrcid(value: string): string {
+    let identifier = value
+    const uri = value.replace(/^https?:\/\//i, '')
+    if (new RegExp(`^(?:${ORCID_URI_REGEXP.source})$`, 'i').test(uri)) {
+      try {
+        const url = new URL(`https://${uri}`)
+        if (
+          ![
+            'orcid.org',
+            'qa.orcid.org',
+            'sandbox.orcid.org',
+            'dev.orcid.org',
+            'localhost',
+          ].includes(url.hostname) ||
+          url.username ||
+          url.password ||
+          url.search ||
+          url.hash
+        )
+          return ''
+        identifier = uri.slice(uri.indexOf('/') + 1)
+      } catch {
+        return ''
+      }
+    }
+    if (
+      !new RegExp(`^(?:${ORCID_REGEXP_CASE_INSENSITIVE.source})$`, 'i').test(
+        identifier
+      )
+    )
+      return ''
+    const digits = identifier.replace(/[- ]/g, '').toUpperCase()
+    return digits.length === 16
+      ? `${digits.slice(0, 4)}-${digits.slice(4, 8)}-${digits.slice(
+          8,
+          12
+        )}-${digits.slice(12)}`
+      : ''
+  }
+
+  private validOrcid(value: string): boolean {
+    return /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(value)
+  }
+
+  private valueFor(status: string, value: string): string {
+    return status === 'ACTIVE_INVITATION' || status === 'ALREADY_DELEGATE'
+      ? value
+      : ''
+  }
+
+  private statusMessage(status: string): string {
+    switch (status) {
+      case 'INVALID':
+        return $localize`:@@account.invitationInvalid:Enter a valid ORCID iD or email address.`
+      case 'NOT_FOUND':
+        return $localize`:@@account.invitationNotFound:No results found. Please try a different email address or ORCID iD.`
+      case 'SELF':
+        return $localize`:@@account.invitationSelf:You can't add yourself as a trusted individual`
+      case 'ACTIVE_INVITATION':
+        return $localize`:@@account.invitationPending:This user has an active delegate invitation from you already`
+      case 'ALREADY_DELEGATE':
+        return $localize`:@@account.invitationAlreadyDelegate:This user is already an account delegate for your ORCID record`
+      default:
+        return $localize`:@@account.invitationError:Something went wrong. Please try again.`
+    }
+  }
+
+  private invalidMessage(lookupType: string): string {
+    return lookupType === 'EMAIL'
+      ? $localize`:@@account.invitationInvalidEmail:Please enter a valid email address`
+      : $localize`:@@account.invitationInvalidOrcid:Please enter a valid ORCID iD`
+  }
+
   ngOnDestroy(): void {
-    this.$destroy.next()
-    this.$destroy.unsubscribe()
+    this.destroy.next()
+    this.destroy.complete()
   }
 }
