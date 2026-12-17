@@ -16,6 +16,14 @@ import { RecoveryPhoneComponentDialogOutput } from '../abstractions/dialog-inter
 import { PlatformInfoService } from 'src/app/cdk/platform-info'
 import { OauthURLSessionManagerService } from '../../oauth-urlsession-manager/oauth-urlsession-manager.service'
 import { PlatformInfo } from 'src/app/cdk/platform-info/platform-info.type'
+import { MatDialog, MatDialogRef } from '@angular/material/dialog'
+import { WINDOW_PROVIDERS } from 'src/app/cdk/window'
+import { RecoveryPhoneInterstitialComponent } from 'src/app/cdk/interstitials/recovery-phone/interstitial-component/recovery-phone-interstitial.component'
+import { Status } from 'src/app/types/two-factor.endpoint'
+import { TogglzService } from '../../togglz/togglz.service'
+import { QaFlagsService } from '../../qa-flag/qa-flag.service'
+import { TwoFactorAuthenticationService } from '../../two-factor-authentication/two-factor-authentication.service'
+import { InterstitialObservabilityService } from '../interstitial-observability.service'
 
 // Mock runtime environment for debugging logs if needed
 // (Remove or adapt if your environment differs)
@@ -451,9 +459,10 @@ describe('LoginMainInterstitialsManagerService', () => {
   }))
 
   // The recovery phone interstitial sits last in the ordered array. That
-  // position is product-owned: it is the most specific of the four, and five
-  // end-to-end specs dismiss the backup email interstitial by name on sign in,
-  // so anything promoted above it would break them.
+  // position is product-owned: it is what lets an applicable domains or
+  // affiliation interstitial go first (PD-15166), and five end-to-end specs
+  // dismiss the backup email interstitial by name on sign in, so anything
+  // promoted above it would break them.
   it('should show the recovery phone interstitial only after the other three decline', fakeAsync(() => {
     mockInterstitialsService.checkIfSessionAlreadyCheckedInterstitialsLogic.and.returnValue(
       false
@@ -964,6 +973,233 @@ describe('LoginMainInterstitialsManagerService', () => {
       expect(
         mockLoginBackupEmailInterstitialManagerService.showInterstitialAsDialog
       ).toHaveBeenCalled()
+    }))
+  })
+
+  // PD-15166. The recovery phone rule no longer waits for the domains and
+  // affiliation interstitials to have been seen; the chain order is what lets
+  // one of them go first. These run the real recovery phone manager behind
+  // mocked earlier ones, so the ordering is asserted against the real rule.
+  describe('with the real recovery phone manager last in the chain', () => {
+    let interstitialsSeen: Record<string, boolean>
+    let mockMatDialog: jasmine.SpyObj<MatDialog>
+    let mockTwoFactorService: jasmine.SpyObj<TwoFactorAuthenticationService>
+
+    const recoveryPhoneOutput = {
+      type: 'recovery-phone-interstitial',
+      addedRecoveryPhone: '***********6789',
+    } as RecoveryPhoneComponentDialogOutput
+
+    const domainsOutput = {
+      type: 'domains-interstitial',
+    } as ShareEmailsDomainsComponentDialogOutput
+
+    // A private email domain, so the domains interstitial is the one that
+    // applies; the domains manager itself is mocked per test
+    const recordWithPrivateDomain: UserRecord = {
+      ...validUserRecord,
+      emails: {
+        emails: [{ value: 'test@example.edu' }],
+        emailDomains: [{ value: 'example.edu', visibility: 'PRIVATE' }],
+        errors: [],
+      } as unknown as EmailsEndpoint,
+    } as UserRecord
+
+    beforeEach(() => {
+      // Nothing seen yet unless a test says otherwise
+      interstitialsSeen = {}
+      mockInterstitialsService = jasmine.createSpyObj<InterstitialsService>(
+        'InterstitialsService',
+        [
+          'checkIfSessionAlreadyCheckedInterstitialsLogic',
+          'markCurrentSessionToNoCheckInterstitialsLogic',
+          'getInterstitialsViewed',
+          'setInterstitialsViewed',
+        ]
+      )
+      mockInterstitialsService.checkIfSessionAlreadyCheckedInterstitialsLogic.and.returnValue(
+        false
+      )
+      mockInterstitialsService.getInterstitialsViewed.and.callFake((name) =>
+        of(!!interstitialsSeen[name])
+      )
+      mockInterstitialsService.setInterstitialsViewed.and.returnValue(of(null))
+
+      const mockTogglzService = jasmine.createSpyObj<TogglzService>(
+        'TogglzService',
+        ['getStateOf']
+      )
+      mockTogglzService.getStateOf.and.returnValue(of(true))
+
+      const mockQaFlagsService = jasmine.createSpyObj<QaFlagsService>(
+        'QaFlagsService',
+        ['isFlagEnabled']
+      )
+      mockQaFlagsService.isFlagEnabled.and.returnValue(false)
+
+      // 2FA on and no recovery number: the state the interstitial exists for
+      mockTwoFactorService =
+        jasmine.createSpyObj<TwoFactorAuthenticationService>(
+          'TwoFactorAuthenticationService',
+          ['checkState']
+        )
+      mockTwoFactorService.checkState.and.returnValue(
+        of({ enabled: true } as Status)
+      )
+
+      const mockDialogRef = jasmine.createSpyObj<MatDialogRef<any>>(
+        'MatDialogRef',
+        ['afterClosed']
+      )
+      mockDialogRef.afterClosed.and.returnValue(of(recoveryPhoneOutput))
+      mockMatDialog = jasmine.createSpyObj<MatDialog>('MatDialog', ['open'])
+      mockMatDialog.open.and.returnValue(mockDialogRef)
+
+      TestBed.resetTestingModule()
+      TestBed.configureTestingModule({
+        providers: [
+          LoginMainInterstitialsManagerService,
+          LoginRecoveryPhoneInterstitialManagerService,
+          WINDOW_PROVIDERS,
+          OauthURLSessionManagerService,
+          { provide: InterstitialsService, useValue: mockInterstitialsService },
+          { provide: PlatformInfoService, useValue: mockPlatformInfoService },
+          {
+            provide: LoginDomainInterstitialManagerService,
+            useValue: mockLoginDomainInterstitialManagerService,
+          },
+          {
+            provide: LoginAffiliationInterstitialManagerService,
+            useValue: mockLoginAffiliationInterstitialManagerService,
+          },
+          {
+            provide: LoginBackupEmailInterstitialManagerService,
+            useValue: mockLoginBackupEmailInterstitialManagerService,
+          },
+          { provide: MatDialog, useValue: mockMatDialog },
+          { provide: TogglzService, useValue: mockTogglzService },
+          { provide: QaFlagsService, useValue: mockQaFlagsService },
+          {
+            provide: TwoFactorAuthenticationService,
+            useValue: mockTwoFactorService,
+          },
+          {
+            provide: InterstitialObservabilityService,
+            useValue: jasmine.createSpyObj<InterstitialObservabilityService>(
+              'InterstitialObservabilityService',
+              ['shown', 'outcome', 'closed']
+            ),
+          },
+        ],
+      })
+      service = TestBed.inject(LoginMainInterstitialsManagerService)
+
+      // Neither earlier interstitial applies unless a test says otherwise
+      mockLoginBackupEmailInterstitialManagerService.userIsElegibleForInterstitial.and.returnValue(
+        of(false)
+      )
+      mockLoginDomainInterstitialManagerService.userIsElegibleForInterstitial.and.returnValue(
+        of(false)
+      )
+      mockLoginAffiliationInterstitialManagerService.userIsElegibleForInterstitial.and.returnValue(
+        of(false)
+      )
+    })
+
+    function makeDomainsApply(alreadySeen: boolean) {
+      interstitialsSeen['DOMAIN_INTERSTITIAL'] = alreadySeen
+      mockLoginDomainInterstitialManagerService.userIsElegibleForInterstitial.and.returnValue(
+        of(true)
+      )
+      mockLoginDomainInterstitialManagerService.getInterstitialTogglz.and.returnValue(
+        of(true)
+      )
+      mockLoginDomainInterstitialManagerService.getInterstitialViewed.and.returnValue(
+        of(alreadySeen)
+      )
+      mockLoginDomainInterstitialManagerService.showInterstitialAsDialog.and.returnValue(
+        of(domainsOutput)
+      )
+    }
+
+    it('lets an applicable, unseen domains interstitial pre-empt the recovery phone one', fakeAsync(() => {
+      makeDomainsApply(false)
+      let result: any
+
+      service
+        .checkLoginInterstitials(recordWithPrivateDomain, {
+          returnType: 'dialog',
+          togglzPrefix: 'LOGIN',
+        })
+        .subscribe((r) => (result = r))
+      tick(1)
+
+      expect(result).toEqual(domainsOutput)
+      // One per session: the recovery phone rule is never even evaluated
+      expect(mockTwoFactorService.checkState).not.toHaveBeenCalled()
+      expect(mockMatDialog.open).not.toHaveBeenCalled()
+      expect(
+        mockInterstitialsService.setInterstitialsViewed
+      ).not.toHaveBeenCalledWith('RECOVERY_PHONE_INTERSTITIAL')
+    }))
+
+    it('shows the recovery phone interstitial when the domains interstitial does not apply, though it was never seen', fakeAsync(() => {
+      // validUserRecord has no email domain: neither the domains nor the
+      // affiliation interstitial applies, and neither has been seen
+      let result: any
+
+      service
+        .checkLoginInterstitials(validUserRecord, {
+          returnType: 'dialog',
+          togglzPrefix: 'LOGIN',
+        })
+        .subscribe((r) => (result = r))
+      tick(1)
+
+      expect(
+        mockLoginDomainInterstitialManagerService.showInterstitialAsDialog
+      ).not.toHaveBeenCalled()
+      expect(result).toEqual(recoveryPhoneOutput)
+      expect(
+        mockInterstitialsService.setInterstitialsViewed
+      ).toHaveBeenCalledWith('RECOVERY_PHONE_INTERSTITIAL')
+      expect(mockMatDialog.open).toHaveBeenCalledTimes(1)
+    }))
+
+    it('shows the recovery phone interstitial on the next sign in, once the applicable domains interstitial was seen', fakeAsync(() => {
+      // The affiliation interstitial does not apply and was never seen
+      makeDomainsApply(true)
+      let result: any
+
+      service
+        .checkLoginInterstitials(recordWithPrivateDomain, {
+          returnType: 'dialog',
+          togglzPrefix: 'LOGIN',
+        })
+        .subscribe((r) => (result = r))
+      tick(1)
+
+      expect(
+        mockLoginDomainInterstitialManagerService.showInterstitialAsDialog
+      ).not.toHaveBeenCalled()
+      expect(result).toEqual(recoveryPhoneOutput)
+    }))
+
+    it('shows the recovery phone component on the OAuth flow when nothing earlier applies', fakeAsync(() => {
+      let result: any
+
+      service
+        .checkLoginInterstitials(validUserRecord, {
+          returnType: 'component',
+          togglzPrefix: 'OAUTH',
+        })
+        .subscribe((r) => (result = r))
+      tick(1)
+
+      expect(result).toBe(RecoveryPhoneInterstitialComponent)
+      expect(
+        mockInterstitialsService.setInterstitialsViewed
+      ).toHaveBeenCalledWith('RECOVERY_PHONE_INTERSTITIAL')
     }))
   })
 })
