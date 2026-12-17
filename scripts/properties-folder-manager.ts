@@ -7,8 +7,8 @@ import {
   MatchingPair,
 } from '../src/app/types/locale.scripts'
 import * as fs from 'fs'
+import { globSorted } from './utils'
 const propertiesToJSON = require('properties-to-json')
-const glob = require('glob')
 
 abstract class PropertyFolderImpl implements PropertyFolder {
   constructor(
@@ -66,7 +66,7 @@ abstract class PropertyFolderImpl implements PropertyFolder {
     flatFolder: boolean
   ): PropertyFolder {
     this.files = {}
-    this.folderFileNames(glob.sync(folderPath + '/**/*.properties')).map(
+    this.folderFileNames(globSorted(folderPath + '/**/*.properties')).map(
       (fileName: string) => {
         this.files[fileName] = {}
         PropertyFolderImpl.supportedLanguagesFile.forEach(
