@@ -27,8 +27,9 @@ export interface EnvironmentInterface {
   proxyMode: boolean
   ONE_TRUST: string
   /**
-   * CookieYes site key (OPS-2428 proof of concept). Empty means CookieYes can
-   * never load in this environment, whatever the browser has opted into.
+   * CookieYes site key (PD-15237). CookieYes loads where the COOKIE_YES_CONSENT
+   * flag is on; empty means it can never load in this environment, whatever
+   * the flag or the browser says.
    */
   COOKIE_YES: string
 }
