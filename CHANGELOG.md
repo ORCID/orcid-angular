@@ -1,3 +1,9 @@
+## v3.27.5 - 2026-12-18
+
+[Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.27.4...v3.27.5)
+
+- [#2982](https://github.com/ORCID/orcid-angular/pull/2982): Lmendoa/pd 5697 dependabot prs
+
 ## v3.27.4 - 2026-12-17
 
 [Full Changelog](https://github.com/ORCID/orcid-angular/compare/v3.27.3...v3.27.4)
