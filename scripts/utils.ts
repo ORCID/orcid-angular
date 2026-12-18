@@ -5,6 +5,21 @@ import * as environmentSandbox from '../src/environments/environment.sandbox'
 import * as environment4200 from '../src/environments/environment.local.4200'
 import * as environmentDev from '../src/environments/environment.local.dev.orcid.org'
 
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const { globSync } = require('glob')
+
+/**
+ * Files matching `pattern`, as glob 7 returned them: `./`-prefixed and sorted.
+ * glob 9+ drops the `./` and returns matches in no fixed order. Callers read
+ * the locale from a fixed path segment (`./dist/<locale>/…` split on `/`), so
+ * a bare `dist/<locale>/…` would yield the wrong segment.
+ */
+export function globSorted(pattern: string): string[] {
+  return globSync(pattern, { dotRelative: true }).sort((a: string, b: string) =>
+    a.localeCompare(b, 'en')
+  )
+}
+
 export function save(data, options) {
   writeFileSync(options.file, data, 'utf8')
 }
