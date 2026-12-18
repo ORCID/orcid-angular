@@ -44,7 +44,7 @@ export class RecordSummaryComponent implements OnInit, OnDestroy {
   }
 
   // Listen to scroll events and save position to state
-  @HostListener('scroll', ['$event'])
+  @HostListener('scroll')
   onScroll() {
     const scrollTop = this._elementRef.nativeElement.scrollTop
     this._state.setRecordSummaryScrollPosition(scrollTop)

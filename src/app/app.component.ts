@@ -192,7 +192,7 @@ export class AppComponent {
   }
 
   @HostListener('window:visibilitychange')
-  onVisibilityChange(value) {
+  onVisibilityChange() {
     this._userService.setTimerAsHiddenState(this._window.document.hidden)
   }
 

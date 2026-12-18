@@ -1,34 +1,30 @@
 {
   "chrome": {
-    "major": 120,
+    "major": 125,
     "minor": 0
   },
   "firefox": {
-    "major": 120,
+    "major": 127,
     "minor": 0
   },
   "android": {
-    "major": 145,
+    "major": 159,
     "minor": 0
   },
   "edge": {
-    "major": 120,
+    "major": 125,
     "minor": 0
   },
   "safari": {
     "major": 17,
-    "minor": 2
-  },
-  "op_mob": {
-    "major": 80,
-    "minor": 0
+    "minor": 5
   },
   "opera": {
-    "major": 106,
+    "major": 111,
     "minor": 0
   },
   "samsung": {
-    "major": 25,
+    "major": 27,
     "minor": 0
   }
 }
