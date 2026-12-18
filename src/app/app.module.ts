@@ -15,6 +15,7 @@ import { XsrfFallbackInterceptor } from './core/xsrf/xsrf-fallback.interceptor'
 import { XsrfPreloadInterceptor } from './core/xsrf/xsrf-preload.interceptor'
 import { RetryTransientInterceptor } from './core/http/retry-transient.interceptor'
 import { SessionExpiredInterceptor } from './core/http/session-expired.interceptor'
+import { CloudflareChallengeInterceptor } from './core/http/cloudflare-challenge.interceptor'
 import {
   HTTP_INTERCEPTORS,
   provideHttpClient,
@@ -76,6 +77,12 @@ import { FormsModule } from '@angular/forms'
     {
       provide: HTTP_INTERCEPTORS,
       useClass: XsrfFallbackInterceptor,
+      multi: true,
+    },
+    // Keep last so it sees a Cloudflare challenge before the other interceptors
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: CloudflareChallengeInterceptor,
       multi: true,
     },
     provideHttpClient(
