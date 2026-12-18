@@ -19,11 +19,10 @@ import {
   Xliff1TranslationParser,
   Diagnostics,
 } from '@angular/localize/tools'
+import { globSorted } from './utils'
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const babel = require('@babel/core')
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const glob = require('glob')
 
 /** Maps Angular locale folder name → XLF filename suffix when they differ. */
 const XLF_LOCALE_MAP: Record<string, string> = {
@@ -84,7 +83,7 @@ export function localizeAndWritePrintViewScript(): void {
 
   // Process every dist locale folder (index.html is the canonical indicator
   // that the folder is a locale build output).
-  const indexFiles: string[] = glob.sync('./dist/*/index.html')
+  const indexFiles: string[] = globSorted('./dist/*/index.html')
 
   for (const indexFile of indexFiles) {
     const localeFolderSegments = indexFile.split('/')
