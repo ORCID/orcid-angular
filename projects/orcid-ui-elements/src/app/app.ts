@@ -4,6 +4,7 @@ import {
   Component,
   DoBootstrap,
   Injector,
+  provideZoneChangeDetection,
 } from '@angular/core'
 import { bootstrapApplication } from '@angular/platform-browser'
 import { createCustomElement } from '@angular/elements'
@@ -37,5 +38,8 @@ export const appConfig: ApplicationConfig = {
 }
 
 export function bootstrapOrcidElements() {
-  return bootstrapApplication(OrcidElementsBootstrapComponent, appConfig)
+  return bootstrapApplication(OrcidElementsBootstrapComponent, {
+    ...appConfig,
+    providers: [provideZoneChangeDetection(), ...appConfig.providers],
+  })
 }
