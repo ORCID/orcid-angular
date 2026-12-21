@@ -28,7 +28,11 @@ export class CloudflareChallengeInterceptor implements HttpInterceptor {
   ): Observable<HttpEvent<unknown>> {
     return next.handle(req).pipe(
       catchError((error) => {
-        if (isChallenge(error) && (this.reloading || this.reload())) {
+        // Reload only for reads: a reload would silently drop a save
+        if (
+          isChallenge(error) &&
+          (this.reloading || (req.method === 'GET' && this.reload()))
+        ) {
           return NEVER
         }
         return throwError(() => error)
