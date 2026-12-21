@@ -73,4 +73,13 @@ describe('CloudflareChallengeInterceptor', () => {
     expect(reload).not.toHaveBeenCalled()
     expect(failed).toBeTrue()
   })
+
+  it('does not reload when a save is challenged', () => {
+    const save = '/account/nameForm.json'
+    let failed = false
+    http.post(save, {}).subscribe({ error: () => (failed = true) })
+    requests.expectOne(save).flush('', challenge)
+    expect(reload).not.toHaveBeenCalled()
+    expect(failed).toBeTrue()
+  })
 })
