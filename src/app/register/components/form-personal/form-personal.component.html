@@ -154,6 +154,28 @@
       </mat-error>
       <mat-error
         *ngIf="
+          emailFormTouched && emails.hasError('emailLocalPartLength', 'email')
+        "
+        i18n="@@shared.emailLocalPartMaxLength"
+      >
+        The part before &#64; must be no more than 64 characters.
+      </mat-error>
+      <mat-error
+        *ngIf="
+          emailFormTouched && emails.hasError('emailDomainLength', 'email')
+        "
+        i18n="@@shared.emailDomainMaxLength"
+      >
+        The part after &#64; must be no more than 255 characters.
+      </mat-error>
+      <mat-error
+        *ngIf="emailFormTouched && emails.hasError('emailLength', 'email')"
+        i18n="@@shared.emailMaxLength"
+      >
+        The email address must be no more than 255 characters in total.
+      </mat-error>
+      <mat-error
+        *ngIf="
           emailFormTouched &&
           (this.emails.hasError('email', 'email') ||
             this.emails.hasError('pattern', 'email'))
@@ -274,6 +296,33 @@
           [attr.aria-label]="arialabelConfirmEmail"
         />
       </mat-form-field>
+      <mat-error
+        *ngIf="
+          emailConfirmationFormTouched &&
+          emails.hasError('emailLocalPartLength', 'confirmEmail')
+        "
+        i18n="@@shared.emailLocalPartMaxLength"
+      >
+        The part before &#64; must be no more than 64 characters.
+      </mat-error>
+      <mat-error
+        *ngIf="
+          emailConfirmationFormTouched &&
+          emails.hasError('emailDomainLength', 'confirmEmail')
+        "
+        i18n="@@shared.emailDomainMaxLength"
+      >
+        The part after &#64; must be no more than 255 characters.
+      </mat-error>
+      <mat-error
+        *ngIf="
+          emailConfirmationFormTouched &&
+          emails.hasError('emailLength', 'confirmEmail')
+        "
+        i18n="@@shared.emailMaxLength"
+      >
+        The email address must be no more than 255 characters in total.
+      </mat-error>
       <mat-error
         *ngIf="
           emailConfirmationFormTouched &&

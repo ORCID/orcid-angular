@@ -130,6 +130,37 @@ describe('BackupEmailComponent', () => {
       expect(postEmails).not.toHaveBeenCalled()
     })
 
+    it('shows the specific length error and blocks submission', () => {
+      const cases = [
+        {
+          value: `${'a'.repeat(65)}@example.org`,
+          id: 'backup-email-local-length-error',
+          text: 'before @',
+        },
+        {
+          value: `a@${'b'.repeat(256)}`,
+          id: 'backup-email-domain-length-error',
+          text: 'after @',
+        },
+        {
+          value: `a@${'b'.repeat(254)}`,
+          id: 'backup-email-length-error',
+          text: '255 characters in total',
+        },
+      ]
+      for (const testCase of cases) {
+        component.backupEmailControl.setValue(testCase.value)
+        component.addBackupEmail()
+        fixture.detectChanges()
+        const error: HTMLElement = fixture.nativeElement.querySelector(
+          `#${testCase.id}`
+        )
+        expect(error?.textContent).toContain(testCase.text)
+        expect(component.visibleErrorId).toBe(testCase.id)
+        expect(postEmails).not.toHaveBeenCalled()
+      }
+    })
+
     it('should show the already in use error when the backend rejects the address', () => {
       backendValidation = () => of({ backendError: ['Email already used'] })
 

@@ -217,6 +217,40 @@
             </mat-error>
             <mat-error
               *ngIf="
+                emailsForm.hasError('emailLocalPartLength', [
+                  email.putCode,
+                  'email'
+                ]) && emailsForm.get(email.putCode).get('email').touched
+              "
+              class="orc-font-small-print"
+              i18n="@@shared.emailLocalPartMaxLength"
+            >
+              The part before &#64; must be no more than 64 characters.
+            </mat-error>
+            <mat-error
+              *ngIf="
+                emailsForm.hasError('emailDomainLength', [
+                  email.putCode,
+                  'email'
+                ]) && emailsForm.get(email.putCode).get('email').touched
+              "
+              class="orc-font-small-print"
+              i18n="@@shared.emailDomainMaxLength"
+            >
+              The part after &#64; must be no more than 255 characters.
+            </mat-error>
+            <mat-error
+              *ngIf="
+                emailsForm.hasError('emailLength', [email.putCode, 'email']) &&
+                emailsForm.get(email.putCode).get('email').touched
+              "
+              class="orc-font-small-print"
+              i18n="@@shared.emailMaxLength"
+            >
+              The email address must be no more than 255 characters in total.
+            </mat-error>
+            <mat-error
+              *ngIf="
                 emailsForm.hasError('email', [email.putCode, 'email']) &&
                 emailsForm.get(email.putCode).get('email').touched
               "

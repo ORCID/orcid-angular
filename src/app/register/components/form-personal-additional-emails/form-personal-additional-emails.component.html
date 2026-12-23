@@ -35,6 +35,39 @@
     <mat-error
       *ngIf="
         additionalEmailsTouched &&
+        additionalEmails.hasError(
+          'emailLocalPartLength',
+          additionalEmailControl.key
+        )
+      "
+      i18n="@@shared.emailLocalPartMaxLength"
+    >
+      The part before &#64; must be no more than 64 characters.
+    </mat-error>
+    <mat-error
+      *ngIf="
+        additionalEmailsTouched &&
+        additionalEmails.hasError(
+          'emailDomainLength',
+          additionalEmailControl.key
+        )
+      "
+      i18n="@@shared.emailDomainMaxLength"
+    >
+      The part after &#64; must be no more than 255 characters.
+    </mat-error>
+    <mat-error
+      *ngIf="
+        additionalEmailsTouched &&
+        additionalEmails.hasError('emailLength', additionalEmailControl.key)
+      "
+      i18n="@@shared.emailMaxLength"
+    >
+      The email address must be no more than 255 characters in total.
+    </mat-error>
+    <mat-error
+      *ngIf="
+        additionalEmailsTouched &&
         !getBackendErrorsForAdditionalEmail(additionalEmailControl.value)
           .length &&
         (additionalEmails.hasError('email', additionalEmailControl.key) ||

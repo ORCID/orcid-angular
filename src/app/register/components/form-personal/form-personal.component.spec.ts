@@ -48,4 +48,32 @@ describe('FormPersonalComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy()
   })
+
+  it('validates length on primary, confirmation and additional emails', () => {
+    for (const control of [
+      component.emails.get('email'),
+      component.emails.get('confirmEmail'),
+      component.additionalEmails.get('0'),
+    ]) {
+      control.setValue(`${'a'.repeat(65)}@example.org`)
+      expect(control.hasError('emailLocalPartLength')).toBeTrue()
+    }
+  })
+
+  it('displays length errors for the primary and confirmation emails', () => {
+    const primary = component.emails.get('email')
+    const confirmation = component.emails.get('confirmEmail')
+    primary.setValue(`${'a'.repeat(65)}@example.org`)
+    confirmation.setValue(primary.value)
+    primary.markAsTouched()
+    confirmation.markAsTouched()
+    fixture.detectChanges()
+
+    const errors = Array.from(
+      fixture.nativeElement.querySelectorAll(
+        'mat-error'
+      ) as NodeListOf<HTMLElement>
+    ).filter((element) => element.textContent.includes('before @'))
+    expect(errors.length).toBe(2)
+  })
 })

@@ -27,6 +27,24 @@ export class OrcidValidators {
     return OrcidValidators.email(new UntypedFormControl(normalized))
   }
 
+  static emailLength = (control: AbstractControl) => {
+    const value: string = control.value?.trim()
+    if (!value) {
+      return null
+    }
+
+    const separator = value.lastIndexOf('@')
+    if (separator !== -1) {
+      if (Array.from(value.slice(0, separator)).length > 64) {
+        return { emailLocalPartLength: true }
+      }
+      if (Array.from(value.slice(separator + 1)).length > 255) {
+        return { emailDomainLength: true }
+      }
+    }
+    return Array.from(value).length > 255 ? { emailLength: true } : null
+  }
+
   static email = (control: AbstractControl) => {
     const patterErrors = Validators.pattern(EMAIL_REGEXP)
     const result = patterErrors(control)

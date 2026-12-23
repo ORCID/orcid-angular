@@ -99,6 +99,7 @@ export class BackupEmailComponent implements OnInit, OnDestroy {
               Validators.required,
               this.notOnlyWhitespace(),
               OrcidValidators.email,
+              OrcidValidators.emailLength,
               this.notAnEmailAlreadyOnTheRecord(),
             ],
             asyncValidators: [
@@ -161,6 +162,21 @@ export class BackupEmailComponent implements OnInit, OnDestroy {
       id: 'backup-email-required-error',
       onSubmitOnly: true,
     },
+    {
+      kind: 'local_length',
+      keys: ['emailLocalPartLength'],
+      id: 'backup-email-local-length-error',
+    },
+    {
+      kind: 'domain_length',
+      keys: ['emailDomainLength'],
+      id: 'backup-email-domain-length-error',
+    },
+    {
+      kind: 'length',
+      keys: ['emailLength'],
+      id: 'backup-email-length-error',
+    },
     { kind: 'invalid', keys: ['email'], id: 'backup-email-invalid-error' },
     {
       kind: 'in_use',
@@ -184,19 +200,20 @@ export class BackupEmailComponent implements OnInit, OnDestroy {
 
   /** Template hook: `*ngIf="isErrorVisible('required')"`. */
   isErrorVisible(kind: string): boolean {
-    const control = this.backupEmailControl
-    const error = BackupEmailComponent.ERRORS.find((e) => e.kind === kind)
-    if (!control || !error) {
-      return false
-    }
-    const interacted = error.onSubmitOnly
-      ? this.submitAttempted
-      : control.touched
-    return interacted && error.keys.some((key) => control.hasError(key))
+    return this.visibleError?.kind === kind
   }
 
   private get visibleError(): (typeof BackupEmailComponent.ERRORS)[number] {
-    return BackupEmailComponent.ERRORS.find((e) => this.isErrorVisible(e.kind))
+    const control = this.backupEmailControl
+    if (!control) {
+      return undefined
+    }
+    return BackupEmailComponent.ERRORS.find((error) => {
+      const interacted = error.onSubmitOnly
+        ? this.submitAttempted
+        : control.touched
+      return interacted && error.keys.some((key) => control.hasError(key))
+    })
   }
 
   private notOnlyWhitespace(): ValidatorFn {

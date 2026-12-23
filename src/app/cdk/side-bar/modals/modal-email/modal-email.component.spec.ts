@@ -8,6 +8,7 @@ import { PlatformInfoService } from '../../../platform-info'
 import { ErrorHandlerService } from '../../../../core/error-handler/error-handler.service'
 import { SnackbarService } from '../../../snackbar/snackbar.service'
 import { MatSnackBar } from '@angular/material/snack-bar'
+import { MatTooltipModule } from '@angular/material/tooltip'
 import {
   MAT_DIALOG_DATA,
   MatDialog,
@@ -16,10 +17,27 @@ import {
 import { Overlay } from '@angular/cdk/overlay'
 import { AlertMessageComponent } from '@orcid/ui'
 
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core'
-import { ReactiveFormsModule } from '@angular/forms'
+import { CUSTOM_ELEMENTS_SCHEMA, Directive } from '@angular/core'
+import { NG_VALUE_ACCESSOR, ReactiveFormsModule } from '@angular/forms'
 import { of } from 'rxjs'
 import { AssertionVisibilityString } from 'src/app/types'
+
+@Directive({
+  selector: 'app-visibility-selector',
+  standalone: false,
+  providers: [
+    {
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: VisibilitySelectorStub,
+      multi: true,
+    },
+  ],
+})
+class VisibilitySelectorStub {
+  writeValue() {}
+  registerOnChange() {}
+  registerOnTouched() {}
+}
 
 describe('ModalEmailComponent', () => {
   let component: ModalEmailComponent
@@ -32,8 +50,9 @@ describe('ModalEmailComponent', () => {
         RouterTestingModule,
         AlertMessageComponent,
         ReactiveFormsModule,
+        MatTooltipModule,
       ],
-      declarations: [ModalEmailComponent],
+      declarations: [ModalEmailComponent, VisibilitySelectorStub],
       providers: [
         { provide: MAT_DIALOG_DATA, useValue: {} },
         { provide: MatDialogRef, useValue: {} },
@@ -57,6 +76,21 @@ describe('ModalEmailComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy()
+  })
+
+  it('rejects overly long email addresses and displays the reason', () => {
+    component.originalEmailsBackendCopy = []
+    component.addEmail({ value: '' } as AssertionVisibilityString)
+    const control = component.emailsForm.get('emailInput-0.email')
+    control.setValue(`${'a'.repeat(65)}@example.org`)
+    control.markAsTouched()
+    fixture.detectChanges()
+
+    expect(control.hasError('emailLocalPartLength')).toBeTrue()
+    expect(component.emailsForm.invalid).toBeTrue()
+    expect(fixture.nativeElement.textContent).toContain(
+      'The part before @ must be no more than 64 characters.'
+    )
   })
 
   it('shows duplicate feedback for a hidden-character match in the modal', () => {
