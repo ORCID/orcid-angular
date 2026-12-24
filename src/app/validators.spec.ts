@@ -54,15 +54,20 @@ describe('OrcidValidators.emailLength', () => {
   })
 
   it('rejects domains over 255 characters independently of the total limit', () => {
-    expect(validate(`a@${'b'.repeat(255)}`)).toEqual({ emailLength: true })
+    expect(validate(`a@${'b'.repeat(251)}.org`)).toBeNull()
     expect(validate(`a@${'b'.repeat(256)}`)).toEqual({
       emailDomainLength: true,
     })
   })
 
-  it('accepts 255 characters in total and rejects 256', () => {
-    expect(validate(`a@${'b'.repeat(253)}`)).toBeNull()
-    expect(validate(`a@${'b'.repeat(254)}`)).toEqual({ emailLength: true })
+  it('accepts addresses up to 320 characters and rejects longer values', () => {
+    expect(validate(`a@${'b'.repeat(250)}.org`)).toBeNull()
+    expect(validate(`a@${'b'.repeat(251)}.org`)).toBeNull()
+    expect(validate(`${'a'.repeat(64)}@${'b'.repeat(251)}.org`)).toBeNull()
+    expect(validate('a'.repeat(321))).toEqual({ emailLength: true })
+    expect(validate(`${'a'.repeat(64)}@${'b'.repeat(252)}.org`)).toEqual({
+      emailDomainLength: true,
+    })
   })
 
   it('handles empty values, surrounding whitespace, quoted @ and Unicode characters', () => {
@@ -90,6 +95,11 @@ describe('OrcidValidators.emailLength', () => {
     expect(backendValidation).not.toHaveBeenCalled()
 
     control.setValue(`${'a'.repeat(64)}@example.org`)
+    expect(control.valid).toBeTrue()
+    expect(backendValidation).toHaveBeenCalled()
+
+    backendValidation.calls.reset()
+    control.setValue(`${'a'.repeat(64)}@${'b'.repeat(251)}.org`)
     expect(control.valid).toBeTrue()
     expect(backendValidation).toHaveBeenCalled()
   })

@@ -42,7 +42,7 @@ export class OrcidValidators {
         return { emailDomainLength: true }
       }
     }
-    return Array.from(value).length > 255 ? { emailLength: true } : null
+    return Array.from(value).length > 320 ? { emailLength: true } : null
   }
 
   static email = (control: AbstractControl) => {

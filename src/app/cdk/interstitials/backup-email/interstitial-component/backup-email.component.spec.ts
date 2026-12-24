@@ -143,9 +143,9 @@ describe('BackupEmailComponent', () => {
           text: 'after @',
         },
         {
-          value: `a@${'b'.repeat(254)}`,
+          value: 'a'.repeat(321),
           id: 'backup-email-length-error',
-          text: '255 characters in total',
+          text: '320 characters in total',
         },
       ]
       for (const testCase of cases) {
