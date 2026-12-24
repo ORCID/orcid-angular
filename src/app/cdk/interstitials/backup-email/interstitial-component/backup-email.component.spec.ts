@@ -140,7 +140,7 @@ describe('BackupEmailComponent', () => {
         {
           value: `a@${'b'.repeat(256)}`,
           id: 'backup-email-domain-length-error',
-          text: 'after @',
+          text: 'The domain must be no more than 255 characters.',
         },
         {
           value: 'a'.repeat(321),
