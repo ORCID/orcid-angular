@@ -93,6 +93,33 @@
             Please enter your email
           </mat-error>
           <mat-error
+            *ngIf="isErrorVisible('local_length')"
+            id="backup-email-local-length-error"
+            role="alert"
+            class="orc-font-small-print"
+            i18n="@@shared.emailLocalPartMaxLength"
+          >
+            The part before &#64; must be no more than 64 characters.
+          </mat-error>
+          <mat-error
+            *ngIf="isErrorVisible('domain_length')"
+            id="backup-email-domain-length-error"
+            role="alert"
+            class="orc-font-small-print"
+            i18n="@@shared.emailDomainMaxLength"
+          >
+            The domain must be no more than 255 characters.
+          </mat-error>
+          <mat-error
+            *ngIf="isErrorVisible('length')"
+            id="backup-email-length-error"
+            role="alert"
+            class="orc-font-small-print"
+            i18n="@@shared.emailMaxLength"
+          >
+            The email address must be no more than 320 characters in total.
+          </mat-error>
+          <mat-error
             *ngIf="isErrorVisible('invalid')"
             id="backup-email-invalid-error"
             role="alert"

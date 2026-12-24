@@ -134,7 +134,10 @@ export class FormPersonalComponent
   emails: UntypedFormGroup = new UntypedFormGroup({})
   additionalEmails: UntypedFormGroup = new UntypedFormGroup({
     '0': new UntypedFormControl('', {
-      validators: [OrcidValidators.additionalEmail],
+      validators: [
+        OrcidValidators.additionalEmail,
+        OrcidValidators.emailLength,
+      ],
       asyncValidators: this._register.backendAdditionalEmailValueValidate(),
     }),
   })
@@ -150,7 +153,11 @@ export class FormPersonalComponent
     this.emails = new UntypedFormGroup(
       {
         email: new UntypedFormControl('', {
-          validators: [Validators.required, OrcidValidators.email],
+          validators: [
+            Validators.required,
+            OrcidValidators.email,
+            OrcidValidators.emailLength,
+          ],
           asyncValidators:
             !this.reactivation?.isReactivation &&
             this._register.backendValueValidate('email'),
@@ -204,7 +211,11 @@ export class FormPersonalComponent
       this.emails.addControl(
         'confirmEmail',
         new UntypedFormControl('', {
-          validators: [Validators.required, OrcidValidators.email],
+          validators: [
+            Validators.required,
+            OrcidValidators.email,
+            OrcidValidators.emailLength,
+          ],
         })
       )
     }

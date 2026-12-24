@@ -249,6 +249,7 @@ export class ModalEmailComponent implements OnInit, OnDestroy {
               validators: [
                 Validators.required,
                 OrcidValidators.additionalEmail,
+                OrcidValidators.emailLength,
                 this.allEmailsAreUnique(newPutCode),
               ],
               asyncValidators: [
