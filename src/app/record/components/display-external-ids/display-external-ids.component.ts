@@ -34,10 +34,10 @@ export class DisplayExternalIdsComponent implements OnInit {
       )
 
       externalIdentifiersList.push(...doi, ...source, ...others)
-    } else {
-      if (this.externalIdentifier) {
-        this.externalIdentifiers = Array.of(this.externalIdentifier)
-      }
+    } else if (this.externalIdentifier) {
+      // A single identifier (e.g. the subject identifier of a peer review) is
+      // rendered directly, so it shows up on the first change detection pass.
+      externalIdentifiersList.push(this.externalIdentifier)
     }
     return externalIdentifiersList
   }
